@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "14"  # cache-buster for css/js
+V = "16"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -381,7 +381,7 @@ def page(file, title_en, title_de, desc, body, css=(), js=(), cls="", module="")
     extra_js = "".join(f'<script src="{j}?v={V}" defer></script>\n' for j in js)
     if module:
         extra_js += f'<script type="module" src="{module}?v={V}"></script>\n'
-        extra_css += '<link rel="preload" href="assets/models/rabbit.glb" as="fetch" crossorigin>\n'
+        pass
     html = f"""<!doctype html>
 <html lang="en" data-theme="light" data-title-en="{title_en}" data-title-de="{title_de}">
 <head>
