@@ -63,7 +63,7 @@
     $$('.menu-links li', menu).forEach((li, i) => li.querySelector('a').style.setProperty('--i', i));
     const label = $('.menu-btn-label', menuBtn);
     const setMenu = open => {
-      root.classList.toggle('menu-open', open);
+      root.classList.toggle('menu-open', open); nav?.classList.toggle('dark', open); if (!open) requestAnimationFrame(onScroll);
       menuBtn.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-hidden', String(!open));
       menu.inert = !open;
@@ -82,6 +82,12 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     root.style.setProperty('--scroll', max > 0 ? (scrollY / max).toFixed(4) : 0);
     nav?.classList.toggle('scrolled', scrollY > 12);
+    // the header takes the dark palette while it sits over a dark island (or the open menu)
+    if (nav) {
+      const y = nav.offsetHeight / 2;
+      const over = root.classList.contains('menu-open') || $$('main .dark, footer.dark').some(el => { if (el.closest('.ch-stage')) return false; const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y && r.width > innerWidth * .9; });
+      nav.classList.toggle('dark', over);
+    }
     $$('[data-parallax]').forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
@@ -96,6 +102,7 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+  window.AMFX.sync = onScroll;
 
   /* ---------- cursor: a ring that follows; the native cursor is never hidden ---------- */
   if (fine && !reduce) {

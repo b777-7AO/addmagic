@@ -34,29 +34,33 @@
     if (!gl) { story.classList.add('flat'); beats.forEach(b => b.classList.add('on')); return; }
 
     const FS = `precision highp float;
-uniform vec2 uRes,uCenter,uMouse,uTexel;uniform float uScale,uTime,uNet,uIntro,uDpr;uniform sampler2D uTex;uniform vec2 uNodes[5];
+uniform vec2 uRes,uCenter,uMouse,uTexel;uniform float uScale,uTime,uNet,uIntro,uDpr,uDark;uniform sampler2D uTex;uniform vec2 uNodes[5];
 const float ASP=0.9255;
 ${PAL}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+// additive on the dark stage, a tint on the light one
+void lay(inout vec3 col,vec3 c,float k){col=mix(mix(col,c*.92,clamp(k,0.,1.)),col+c*k,uDark);}
 vec4 rabbit(vec2 uv){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);return texture2D(uTex,uv);}
 float lum(vec2 uv){return dot(rabbit(uv).rgb,vec3(.3333));}
 void main(){
   vec2 fc=gl_FragCoord.xy;
-  vec3 col=vec3(.0275,.0275,.051);
+  vec3 col=mix(vec3(.961,.961,.992),vec3(.0275,.0275,.051),uDark);
   // far layer: sparse stars with a little parallax
   vec2 sp=(fc+uMouse*14.*uDpr)/(uDpr*96.);vec2 id=floor(sp);vec2 f=fract(sp)-.5;float h=hash(id);
   vec2 o=(vec2(hash(id+1.3),hash(id+7.1))-.5)*.7;float tw=.5+.5*sin(uTime*(.5+h*1.4)+h*40.);
-  col+=vec3(.72,.78,1.)*smoothstep(.028,0.,length(f-o))*step(.7,h)*tw*.5;
+  col+=vec3(.72,.78,1.)*smoothstep(.028,0.,length(f-o))*step(.7,h)*tw*.5*uDark;
   vec2 p=(fc-uCenter)/uScale;
+  // on the light stage a soft lavender wash sits behind the logo
+  col=mix(col,vec3(.878,.859,1.),(1.-uDark)*smoothstep(.95,0.,length(p*vec2(.8,1.)))*.55*uIntro);
   // middle layer: two orbit lines around the logo with a travelling light
   vec2 q=rot(-.27)*(p-vec2(.02,-.25));
   float fade=uIntro*(1.-uNet*.75);
   for(int i=0;i<2;i++){float k=float(i);vec2 rad=vec2(.56+k*.2,.17+k*.07);
     float dist=abs(length(q/rad)-1.)*rad.y;float a=atan(q.y/rad.y,q.x/rad.x);
     float sw=pow(max(cos(a-uTime*(.32+k*.17)-k*2.4),0.),16.);
-    col+=pal(.5+.5*cos(a+k))*smoothstep(1.6/uScale*uDpr,0.,dist)*(.14+sw*.8)*fade;
-    col+=pal(.15+k*.6)*sw*smoothstep(.03,0.,dist)*.22*fade;}
+    lay(col,pal(.5+.5*cos(a+k)),smoothstep(1.6/uScale*uDpr,0.,dist)*(.14+.2*(1.-uDark)+sw*.8)*fade);
+    lay(col,pal(.15+k*.6),sw*smoothstep(.03,0.,dist)*.22*fade);}
   // the network the logo turns into: five nodes, one per discipline
   if(uNet>.001){for(int i=0;i<5;i++){vec2 n=uNodes[i];float t=float(i)/4.;vec3 c=pal(t);
     vec2 pa=fc-uCenter,ba=n-uCenter;float hh=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);float dl=length(pa-ba*hh);
@@ -100,10 +104,10 @@ void main(){
 
     // camera keyframes: [progress, centre x, centre y (from top), size (× viewport height), network]
     const KEYS = {
-      wide: [[0, .73, .5, .8, 0], [.3, .7, .64, 1.5, 0], [.56, .27, .06, 1.9, 0], [.82, .5, .4, .4, 1], [1, .5, .4, .4, 1]],
+      wide: [[0, .73, .52, .8, 0], [.3, .7, .64, 1.5, 0], [.56, .27, .06, 1.9, 0], [.82, .5, .4, .4, 1], [1, .5, .4, .4, 1]],
       tall: [[0, .5, .25, .34, 0], [.3, .56, .36, .8, 0], [.56, .3, .08, 1.1, 0], [.82, .5, .34, .22, 1], [1, .5, .34, .22, 1]],
     };
-    const cam = { x: .73, y: .5, s: .8, n: 0 }, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    const cam = { x: .73, y: .5, s: .8, n: 0, d: 0 }, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     let W = 0, H = 0, progress = 0, introStart = 0, running = false, beat = -1, started = false;
     const resize = () => {
       W = stage.clientWidth; H = stage.clientHeight;
@@ -122,7 +126,7 @@ void main(){
       const r = story.getBoundingClientRect();
       progress = clamp(-r.top / (r.height - innerHeight));
       story.classList.toggle('moved', progress > .02);
-      const b = progress < .2 ? 0 : progress < .45 ? 1 : progress < .7 ? 2 : 3;
+      const b = progress < .21 ? 0 : progress < .45 ? 1 : progress < .7 ? 2 : 3;
       if (b !== beat) { beat = b; beats.forEach((el, i) => el.classList.toggle('on', i === b)); dots.forEach((el, i) => el.classList.toggle('on', i === b)); }
     };
     const nodes = new Float32Array(10);
@@ -132,6 +136,9 @@ void main(){
       if (!texReady) return;
       const t = target(progress);
       if (!started) { started = true; Object.assign(cam, t); } // open on the right frame, no fly-in from a default
+      // the stage starts light and turns to night as the camera moves in
+      const dk = ease(clamp((progress - .15) / .12)); cam.d += (dk - cam.d) * .12;
+      if (stage.classList.contains('dark') !== cam.d > .5) { stage.classList.toggle('dark', cam.d > .5); FX.sync && FX.sync(); }
       cam.x += (t.x - cam.x) * .09; cam.y += (t.y - cam.y) * .09; cam.s += (t.s - cam.s) * .09; cam.n += (t.n - cam.n) * .09;
       mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06;
       const intro = introStart ? clamp((now - introStart) / 1700) : 0, ie = 1 - Math.pow(1 - intro, 3);
@@ -150,6 +157,7 @@ void main(){
       gl.uniform2f(U.uMouse, mouse.x, mouse.y);
       gl.uniform1f(U.uTime, now / 1000);
       gl.uniform1f(U.uNet, cam.n);
+      gl.uniform1f(U.uDark, cam.d);
       gl.uniform1f(U.uIntro, ie);
       gl.uniform1f(U.uDpr, DPR);
       gl.uniform2fv(U.uNodes, nodes);

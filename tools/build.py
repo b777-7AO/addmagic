@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "9"  # cache-buster for css/js
+V = "12"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -298,7 +298,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 HEAD_SCRIPT = """<script>
-(function(){try{var d=document.documentElement;d.dataset.theme='dark';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;
+(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;
 var p=sessionStorage.getItem('am-portal');if(p){p=JSON.parse(p);d.style.setProperty('--px',p.x+'px');d.style.setProperty('--py',p.y+'px');d.classList.add('arriving')}
 if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
 </script>"""
@@ -340,7 +340,7 @@ def header(current):
   </div>
 </header>
 
-<div class="menu" id="menu" aria-hidden="true" inert>
+<div class="menu dark" id="menu" aria-hidden="true" inert>
   <div class="menu-inner">
     <nav aria-label="All pages"><ul class="menu-links">{big}</ul></nav>
     <div class="menu-side">
@@ -356,7 +356,7 @@ def header(current):
 def footer():
     word = "".join(f'<span style="--i:{i}">{c}</span>' for i, c in enumerate("addmagic"))
     links = "".join(f'<a href="{h}" data-i18n="{k}">{K[k][0]}</a>' for h, k in ALL[1:])
-    return f"""<footer class="footer fx-footer">
+    return f"""<footer class="footer fx-footer dark">
   <div class="container">
     <div class="foot-top">
       <p class="foot-line" data-i18n="ft.line">{K["ft.line"][0]}</p>
@@ -372,7 +372,7 @@ def footer():
 </footer>
 <div class="portal" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><i class="cursor-ring"></i><b class="cursor-label"></b></div>
-<div class="loader" aria-hidden="true"><div class="loader-ring"><img src="assets/rabbit.png" alt="" width="895" height="967"></div></div>
+<div class="loader dark" aria-hidden="true"><div class="loader-ring"><img src="assets/rabbit.png" alt="" width="895" height="967"></div></div>
 """
 
 
@@ -380,13 +380,13 @@ def page(file, title_en, title_de, desc, body, css=(), js=(), cls=""):
     extra_css = "".join(f'<link rel="stylesheet" href="{c}?v={V}">\n' for c in css)
     extra_js = "".join(f'<script src="{j}?v={V}" defer></script>\n' for j in js)
     html = f"""<!doctype html>
-<html lang="en" data-theme="dark" data-title-en="{title_en}" data-title-de="{title_de}">
+<html lang="en" data-theme="light" data-title-en="{title_en}" data-title-de="{title_de}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_en}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#07070D">
+<meta name="theme-color" content="#F5F5FD">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="addmagic">
 <meta property="og:title" content="{title_en}">
@@ -506,7 +506,7 @@ def build_home():
       <p class="lead" data-i18n="ch.lead">{K["ch.lead"][0]}</p>
     </div>
     <div class="ch-tabs" role="tablist" aria-label="Systems">{tabs}</div>
-    <div class="ch-stage" id="chaos" data-state="chaos">
+    <div class="ch-stage dark" id="chaos" data-state="chaos">
       <span class="chip ch-tag" data-i18n="ch.tag">Illustration</span>
       <svg class="ch-wires" aria-hidden="true"></svg>
       <span class="ch-col ch-col-in" data-i18n="ch.in">Your tools</span><span class="ch-col ch-col-out" data-i18n="ch.out">What you get</span>
@@ -541,7 +541,7 @@ def build_home():
   <div class="container"><a class="more" href="work.html"><span data-i18n="wk.all">{K["wk.all"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
 </section>
 
-<section class="section cl" aria-labelledby="cl-title">
+<section class="section cl dark" aria-labelledby="cl-title">
   <div class="cl-rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container cl-inner">
     <h2 id="cl-title" class="kinetic" data-split="words" data-i18n="cl.h">{K["cl.h"][0]}</h2>
@@ -698,7 +698,7 @@ def patch_existing():
         p = ROOT / file
         s = p.read_text(encoding="utf-8")
         # header: from the sprite (or skip link) to </header>, plus an already inserted menu overlay
-        s = re.sub(r'<svg width="0" height="0".*?</header>\s*(<div class="menu".*?</div>\s*</div>\s*</div>\s*)?', lambda m: header(file), s, count=1, flags=re.S)
+        s = re.sub(r'<svg width="0" height="0".*?</header>\s*(<div class="menu.*?</div>\s*</div>\s*</div>\s*)?', lambda m: header(file), s, count=1, flags=re.S)
         s = re.sub(r'<footer class="footer.*?</footer>\s*(<div class="portal".*?<div class="loader".*?</div></div>\s*)?', lambda m: footer(), s, count=1, flags=re.S)
         s = re.sub(r"<script>\s*\(function\(\)\{try\{.*?</script>", lambda m: HEAD_SCRIPT, s, count=1, flags=re.S)
         s = re.sub(r'href="styles\.css\?v=\d+">(\s*<link rel="stylesheet" href="fx\.css\?v=\d+">)?',
@@ -706,6 +706,8 @@ def patch_existing():
         s = re.sub(r'(<script src="i18n\.js\?v=\d+" defer></script>\s*)?<script src="app\.js\?v=\d+" defer></script>(\s*<script src="fx\.js\?v=\d+" defer></script>)?',
                    f'<script src="i18n.js?v={V}" defer></script>\n<script src="app.js?v={V}" defer></script>\n<script src="fx.js?v={V}" defer></script>', s, count=1)
         s = s.replace('<body>', '<body class="inner">', 1)
+        s = re.sub(r'<html lang="en" data-theme="\w+"', '<html lang="en" data-theme="light"', s, count=1)
+        s = s.replace('<meta name="theme-color" content="#07070D">', '<meta name="theme-color" content="#F5F5FD">')
         p.write_text(s, encoding="utf-8")
 
 

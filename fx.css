@@ -3,7 +3,11 @@
    Loaded after styles.css on every page. */
 
 :root{--px:50vw;--py:50vh;--ease-io:cubic-bezier(.65,0,.35,1)}
-body{background:var(--midnight)}
+body{background:var(--bg)}
+/* Dark islands inside the light page: the rabbit's stage, the loop demo, the close, the footer, the menu. */
+.dark{--bg:#07070D;--ink:#0D0E19;--raised:#171827;--raised-2:#1D1E31;--text:#F8F9FF;--muted:#A7A9C2;--muted-2:#7E81A0;
+  --stroke:rgba(255,255,255,.09);--stroke-2:rgba(255,255,255,.16);--violet-text:#B38BFF;--nav:rgba(7,7,13,.62);--card:#171827;
+  --shadow:0 18px 50px -12px rgba(0,0,0,.55);color:var(--text);color-scheme:dark}
 body::before{display:none}
 .theme,.burger{display:none!important}
 
@@ -12,8 +16,11 @@ body::before{display:none}
 .progress i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(var(--scroll,0))}
 
 /* ---------- header ---------- */
-.nav{background:rgba(7,7,13,.6);border-bottom-color:transparent;transition:border-color .4s,background .4s}
-.nav.scrolled{border-bottom-color:var(--stroke);background:rgba(7,7,13,.82)}
+/* fixed, not sticky: the open menu locks page scroll, which would otherwise scroll a sticky header away */
+.nav{position:fixed;left:0;right:0;top:0}
+.inner main{padding-top:var(--nav-h)}
+.nav{background:var(--nav);border-bottom-color:transparent;transition:border-color .4s,background .5s,color .5s}
+.nav.scrolled{border-bottom-color:var(--stroke)}
 .links{gap:26px}
 .menu-btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 16px;border:1px solid var(--stroke-2);border-radius:var(--pill);font-family:var(--display);font-weight:500;font-size:.9rem;position:relative;z-index:140;transition:border-color .3s}
 .menu-btn:hover{border-color:var(--text)}
@@ -54,7 +61,7 @@ body::before{display:none}
 @media (max-width:820px){.menu-inner{grid-template-columns:1fr;align-items:start;gap:28px}.menu-rabbit{display:none}.menu-links a{font-size:clamp(2.1rem,6.4vh,3.4rem)}}
 
 /* ---------- portal page transition ---------- */
-.portal{position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--ink);clip-path:circle(0 at var(--px) var(--py))}
+.portal{position:fixed;inset:0;z-index:200;pointer-events:none;background:#0D0E19;clip-path:circle(0 at var(--px) var(--py))}
 .portal::after{content:"";position:absolute;left:var(--px);top:var(--py);width:120px;height:120px;margin:-60px;border-radius:50%;border:1.5px solid transparent;background:var(--grad) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0}
 .leaving .portal{clip-path:circle(150vmax at var(--px) var(--py));transition:clip-path .55s var(--ease-io)}
 .leaving .portal::after{opacity:1;transform:scale(1.4);transition:opacity .2s,transform .55s var(--ease)}
@@ -83,7 +90,8 @@ body::before{display:none}
 /* ---------- cursor (desktop, fine pointer only; the native cursor stays) ---------- */
 .cursor{position:fixed;left:0;top:0;z-index:190;pointer-events:none;display:none;--s:1}
 .has-cursor .cursor{display:block}
-.cursor-ring{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(248,249,255,.5);transform:scale(var(--s));transition:transform .45s var(--ease),background .3s,border-color .3s,opacity .3s}
+.cursor{mix-blend-mode:normal}
+.cursor-ring{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(120,124,160,.75);transform:scale(var(--s));transition:transform .45s var(--ease),background .3s,border-color .3s,opacity .3s}
 .cursor-label{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);font:600 .72rem/1 var(--display);letter-spacing:.02em;color:#fff;opacity:0;transition:opacity .25s,transform .45s var(--ease);white-space:nowrap}
 .cursor[data-state="link"]{--s:1.7}
 .cursor[data-state="link"] .cursor-ring{border-color:var(--cyan)}
@@ -144,7 +152,7 @@ body::before{display:none}
 .acc-dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);transition:box-shadow .5s,transform .5s var(--ease)}
 .acc.open .acc-dot{box-shadow:0 0 22px 2px var(--c);transform:scale(1.25)}
 .acc-x{width:46px;height:46px;border-radius:50%;border:1px solid var(--stroke-2);display:grid;place-items:center;font-size:1.05rem;transition:transform .6s var(--ease),background .3s,border-color .3s}
-.acc.open .acc-x{transform:rotate(135deg);background:var(--text);color:var(--midnight);border-color:var(--text)}
+.acc.open .acc-x{transform:rotate(135deg);background:var(--text);color:var(--bg);border-color:var(--text)}
 .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
 .acc.open .acc-body{grid-template-rows:1fr}
 .acc-in{overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr auto;gap:clamp(24px,5vw,80px);padding-left:34px;opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .7s var(--ease),padding .7s var(--ease)}
@@ -217,7 +225,7 @@ a[data-scroll]:hover .work-scroll,a[data-scroll]:focus-visible .work-scroll{opac
 .case-shot-win img{width:100%;height:auto}
 .case-shot figcaption{color:var(--muted-2);font-size:.86rem;margin-top:12px}
 .case-next{display:block;border-top:1px solid var(--stroke-2);padding:clamp(48px,9vh,110px) 0;transition:background .5s}
-.case-next:hover{background:var(--ink)}
+.case-next:hover{background:var(--raised-2)}
 .case-next .container{display:grid;gap:10px}
 .case-next-label{color:var(--muted-2);font-size:.95rem}
 .case-next-name{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,8vw,7rem);letter-spacing:-.045em;line-height:.98;transition:letter-spacing .7s var(--ease)}
@@ -242,7 +250,7 @@ a[data-scroll]:hover .work-scroll,a[data-scroll]:focus-visible .work-scroll{opac
 .topics input:checked+span{background:var(--tint) padding-box,var(--grad) border-box;border-color:transparent;color:#fff;transform:translateY(-2px)}
 .topics input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:3px}
 .cform-note{font-size:.86rem;color:var(--muted-2);max-width:52ch}
-.cform-err{color:#FF9DB0;font-size:.92rem;min-height:1.4em}
+.cform-err{color:color-mix(in srgb,#ff2d6b 72%,var(--text));font-size:.92rem;min-height:1.4em}
 .cform-wrap{position:relative}
 .cform-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .cform-done h3{font-size:1.9rem}
@@ -258,7 +266,7 @@ a[data-scroll]:hover .work-scroll,a[data-scroll]:focus-visible .work-scroll{opac
 @media (max-width:640px){.cform-row{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
-.fx-footer{border-top:1px solid var(--stroke);padding:clamp(56px,9vh,110px) 0 28px;overflow:hidden;position:relative;z-index:1;background:var(--midnight)}
+.fx-footer{border-top:0;padding:clamp(56px,9vh,110px) 0 28px;overflow:hidden;position:relative;z-index:1;background:var(--midnight)}
 .foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .foot-line{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:-.025em;color:var(--muted)}
 .foot-word{margin:clamp(20px,5vh,56px) 0 0;font-family:var(--display);font-weight:600;font-size:clamp(3.6rem,19.2vw,15.4rem);letter-spacing:-.055em;line-height:.86;display:flex;justify-content:space-between;user-select:none}
