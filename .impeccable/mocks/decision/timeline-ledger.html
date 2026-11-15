@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Week Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#07070D;color:#F8F9FF;font-family:'DM Sans',sans-serif}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 100px;border-bottom:1px solid rgba(255,255,255,.09)}
+.word{font-family:Outfit;font-weight:600;font-size:24px;letter-spacing:-.03em}
+.grad{background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:30px;font-size:15px;color:#A7A9C2}
+.cta{padding:11px 18px;border-radius:999px;border:1px solid #575CFF;font-size:14px;font-weight:600}
+.ledger{padding:0 100px;display:grid;grid-template-columns:200px 1fr;column-gap:40px}
+.ledger>div{border-bottom:1px solid rgba(255,255,255,.09);padding:26px 0}
+.t{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#6E7190;line-height:1.5}
+.t b{display:block;color:#F8F9FF;font-weight:500;font-size:16px}
+.first{padding:64px 0 48px!important}
+.first.t b{font-size:22px;color:#32B7FF}
+h1{font-family:Outfit;font-weight:600;font-size:96px;line-height:.96;letter-spacing:-.05em;margin:0 0 22px;max-width:12ch}
+p.lead{font-size:19px;line-height:1.6;color:#A7A9C2;max-width:52ch;margin:0 0 28px}
+.btn{display:inline-block;padding:18px 28px;border-radius:999px;background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 30px rgba(87,92,255,.28)}
+.entry{display:flex;align-items:center;gap:16px;font-size:17px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#0D0E19;font-family:Outfit;font-weight:500;font-size:14px;color:#A7A9C2}
+.who{margin-left:auto;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#934BFF;font-weight:600}
+.who.hu{color:#EC4CFF}
+.cursor{position:relative}
+.cursor::before{content:"";position:absolute;left:-60px;top:50%;width:26px;height:28px;transform:translateY(-50%);border-radius:50% 50% 45% 45%;background:linear-gradient(160deg,#32B7FF,#934BFF 60%,#EC4CFF);box-shadow:0 0 30px rgba(147,75,255,.7)}
+.next{color:#6E7190;font-style:italic}
+</style></head><body>
+<div class="nav"><span class="word">add<span class="grad">magic</span></span><span class="links"><span>Solutions</span><span>How it works</span><span>About</span><span>Contact</span></span><span class="cta">Let's talk ↗</span></div>
+<div class="ledger">
+  <div class="t first"><b>Mon 07:30</b>one week,<br>one marketing team,<br>on addmagic</div>
+  <div class="first">
+    <h1>Less manual. <span class="grad">More magic.</span></h1>
+    <p class="lead">We build AI-powered automations inside the tools you already pay for. Below: what a week looks like once the repetitive part runs by itself.</p>
+    <span class="btn">Start with your most repetitive task ↗</span>
+  </div>
+  <div class="t"><b>Mon 06:10</b>HubSpot</div>
+  <div class="entry"><span class="chip">HubSpot</span>23 new contacts enriched, scored and routed<span class="who">ran by addmagic</span></div>
+  <div class="t"><b>Mon 08:05</b>Mailchimp</div>
+  <div class="entry cursor"><span class="chip">Mailchimp</span>14 follow-ups drafted in your voice<span class="who hu">approved by Lea, marketing</span></div>
+  <div class="t"><b>Tue 11:00</b>Canva</div>
+  <div class="entry"><span class="chip">Canva</span><span class="chip">Meta Ads</span>6 creatives resized, captions drafted<span class="who">ran by addmagic</span></div>
+  <div class="t"><b>Fri 07:30</b>Google Sheets</div>
+  <div class="entry"><span class="chip">Google Sheets</span>Weekly numbers explained in three sentences<span class="who hu">read by the managing director</span></div>
+  <div class="t"><b>Next</b></div>
+  <div class="entry next">Your first flow goes here.</div>
+</div>
+</body></html>

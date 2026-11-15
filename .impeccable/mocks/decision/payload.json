@@ -1,0 +1,49 @@
+{
+  "title": "Choose the home page structure",
+  "question": "The roll dealt three compositions for the addmagic home page, all inside the brand kit. Lock one, steer, or re-roll.",
+  "options": [
+    {
+      "id": "before-after-desk",
+      "kind": "assigned",
+      "label": "The Before / After Desk",
+      "kicker": "THE ROLL",
+      "lineage": "the tagline taken literally: Less manual. More magic.",
+      "thesis": "The whole page runs as two columns: the manual day on the left, the same day running on addmagic on the right.",
+      "palette": ["#07070D", "#171827", "#F8F9FF", "#32B7FF", "#934BFF", "#EC4CFF"],
+      "materials": ["midnight ground", "hairline strokes", "one gradient light source", "the rabbit"],
+      "viewport": "A vertical seam splits the first viewport. Left: a muted, crossed-out to-do list of real marketing chores in DM Sans. Right: the same chores as running flows, each with a human-review stamp, the rabbit sitting on the seam. Headline spans both halves; the primary action sits on the lit side.",
+      "risk": "Reads as a comparison table if the two halves are not built as one scene with one reading order.",
+      "html": ".impeccable/mocks/decision/before-after-desk.html",
+      "comp": ".impeccable/mocks/decision/before-after-desk.png"
+    },
+    {
+      "id": "morning-summary",
+      "kind": "dealt",
+      "label": "The Morning Summary",
+      "lineage": "the 07:30 report a marketing lead actually receives",
+      "thesis": "The first viewport is the one-page morning summary addmagic sends, and the page is the day behind it, hour by hour.",
+      "palette": ["#07070D", "#0D0E19", "#F8F9FF", "#A7A9C2", "#32B7FF", "#EC4CFF"],
+      "materials": ["a single document sheet on midnight", "mono timestamps", "signal green status", "gradient on one line"],
+      "viewport": "A large plain-language summary sheet fills the right two thirds, labelled as an illustration, with the headline set in the sheet's margin on the left. Timestamps run down the left edge of the page and become the scroll spine for every section.",
+      "risk": "A document-shaped hero can feel like reading before the offer is clear; the headline must land before the sheet.",
+      "html": ".impeccable/mocks/decision/morning-summary.html",
+      "comp": ".impeccable/mocks/decision/morning-summary.png"
+    },
+    {
+      "id": "timeline-ledger",
+      "kind": "dealt",
+      "label": "The Week Ledger",
+      "lineage": "the automation log, grown into the page's spine",
+      "thesis": "One week of a marketing team's automations as a ledger that runs the whole page; each section is a dated entry.",
+      "palette": ["#07070D", "#1D1E31", "#F8F9FF", "#6E7190", "#32B7FF", "#934BFF"],
+      "materials": ["ledger rule lines", "monospace day markers", "ink chips for tools", "the rabbit as the live cursor"],
+      "viewport": "Monday 07:30 opens the ledger at the top left with the headline as the first entry at display size. Entries stream below it in a two-column ledger: time and tool on the left, what ran and who approved it on the right. The rabbit cursor glows at the current entry; the primary action is the next empty row.",
+      "risk": "Dense by nature; the first entry has to be huge and quiet or the page reads as a log file.",
+      "html": ".impeccable/mocks/decision/timeline-ledger.html",
+      "comp": ".impeccable/mocks/decision/timeline-ledger.png"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": { "value": "code", "toggle": true }
+}

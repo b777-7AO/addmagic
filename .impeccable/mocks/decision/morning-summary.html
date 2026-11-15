@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Morning Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#07070D;color:#F8F9FF;font-family:'DM Sans',sans-serif}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 100px;border-bottom:1px solid rgba(255,255,255,.09)}
+.word{font-family:Outfit;font-weight:600;font-size:24px;letter-spacing:-.03em}
+.grad{background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:30px;font-size:15px;color:#A7A9C2}
+.cta{padding:11px 18px;border-radius:999px;border:1px solid #575CFF;font-size:14px;font-weight:600}
+.stage{position:relative;height:816px;display:grid;grid-template-columns:64px 1fr 1.25fr;gap:40px;padding:0 100px 0 40px}
+.spine{border-right:1px solid rgba(255,255,255,.09);padding-top:70px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#6E7190;display:grid;align-content:start;gap:92px}
+.spine b{color:#F8F9FF;font-weight:500}
+.copy{padding-top:120px}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#934BFF;margin-bottom:18px}
+h1{font-family:Outfit;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.05em;margin:0 0 26px}
+p.lead{font-size:19px;line-height:1.6;color:#A7A9C2;max-width:40ch;margin:0 0 30px}
+.btn{display:inline-block;padding:18px 28px;border-radius:999px;background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 30px rgba(87,92,255,.28)}
+.sheet{margin-top:56px;background:#0D0E19;border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px rgba(0,0,0,.45);padding:36px 40px;position:relative;height:720px;box-sizing:border-box}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(87,92,255,.18),transparent 60%);pointer-events:none}
+.head{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A7A9C2;font-weight:600;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.09)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7CFF9B;box-shadow:0 0 10px #7CFF9B}
+.tag{margin-left:auto;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;font-size:10px}
+.sheet h2{font-family:Outfit;font-weight:600;font-size:30px;letter-spacing:-.03em;margin:26px 0 8px}
+.sheet .sub{color:#6E7190;font-size:14px;margin-bottom:22px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px;line-height:1.5}
+.row span:first-child{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#32B7FF}
+.row.hu span:first-child{color:#EC4CFF}
+.row em{font-style:normal;color:#A7A9C2}
+.ask{margin-top:22px;display:flex;gap:12px;align-items:center;font-size:14px;color:#A7A9C2}
+.ask span{padding:8px 14px;border-radius:999px;border:1px dashed rgba(255,255,255,.2)}
+.ask span.ok{color:#7CFF9B;border-color:#7CFF9B}
+</style></head><body>
+<div class="nav"><span class="word">add<span class="grad">magic</span></span><span class="links"><span>Solutions</span><span>How it works</span><span>About</span><span>Contact</span></span><span class="cta">Let's talk ↗</span></div>
+<div class="stage">
+  <div class="spine"><span><b>07:30</b><br>summary</span><span>09:00<br>leads</span><span>11:00<br>creative</span><span>14:00<br>campaign</span><span>17:00<br>review</span><span>Fri<br>report</span></div>
+  <div class="copy">
+    <div class="label">The 07:30 you get back</div>
+    <h1>Your marketing,<br><span class="grad">already done.</span></h1>
+    <p class="lead">addmagic builds automations inside the tools you already use. Every morning, one page tells you what ran, what needs you, and why.</p>
+    <span class="btn">See a flow in plain language ↗</span>
+  </div>
+  <div class="sheet">
+    <div class="head"><span class="dot"></span>Morning summary · Tuesday<span class="tag">Illustration</span></div>
+    <h2>Good morning. Four things ran, one needs you.</h2>
+    <div class="sub">Prepared from HubSpot, Meta Ads, Google Ads and Google Sheets while you slept.</div>
+    <div class="row"><span>06:10 ran</span><span>23 new contacts enriched and scored. <em>6 sent to sales, 17 into nurturing.</em></span></div>
+    <div class="row"><span>06:30 ran</span><span>Last week's creatives resized for Meta and LinkedIn. <em>Captions drafted in your tone.</em></span></div>
+    <div class="row"><span>07:00 ran</span><span>Ad spend and leads pulled into the Monday sheet. <em>Explained below in three sentences.</em></span></div>
+    <div class="row hu"><span>07:20 for you</span><span>14 follow-up emails are drafted. <em>They go out when you approve them.</em></span></div>
+    <div class="ask"><span class="ok">Approve all 14</span><span>Read them first</span><span>Hold</span></div>
+  </div>
+</div>
+</body></html>

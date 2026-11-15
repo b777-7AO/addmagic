@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Before / After Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#07070D;color:#F8F9FF;font-family:'DM Sans',sans-serif}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 100px;border-bottom:1px solid rgba(255,255,255,.09)}
+.word{font-family:Outfit;font-weight:600;font-size:24px;letter-spacing:-.03em}
+.grad{background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:30px;font-size:15px;color:#A7A9C2}
+.cta{padding:11px 18px;border-radius:999px;border:1px solid #575CFF;font-size:14px;font-weight:600}
+.stage{position:relative;height:816px;display:grid;grid-template-columns:1fr 1fr}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#575CFF 30%,#E84DFF 70%,transparent)}
+.half{padding:72px 100px 0}
+.left{color:#6E7190}
+h1{font-family:Outfit;font-weight:600;font-size:88px;line-height:.98;letter-spacing:-.05em;margin:0 0 28px}
+.left h1{color:#A7A9C2}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.left .label{color:#6E7190}.right .label{color:#934BFF}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:18px}
+.left li{text-decoration:line-through;text-decoration-color:#6E7190;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.right li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#0D0E19}
+.right li b{width:8px;height:8px;border-radius:50%;background:#32B7FF;box-shadow:0 0 10px #32B7FF}
+.stamp{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A7A9C2;border:1px dashed rgba(255,255,255,.2);border-radius:999px;padding:5px 10px}
+.stamp.on{color:#7CFF9B;border-color:#7CFF9B}
+.btn{display:inline-block;margin-top:32px;padding:18px 28px;border-radius:999px;background:linear-gradient(100deg,#32B7FF,#575CFF 48%,#E84DFF);color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 30px rgba(87,92,255,.28)}
+.ghost{display:inline-block;margin:32px 0 0 14px;padding:18px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:17px}
+.rabbit{position:absolute;left:50%;top:300px;width:260px;height:280px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(87,92,255,.55),rgba(232,77,255,.25) 45%,transparent 70%);filter:blur(2px)}
+.rabbit::after{content:"";position:absolute;inset:60px 80px;border-radius:50% 50% 45% 45%;background:linear-gradient(160deg,#32B7FF,#934BFF 60%,#EC4CFF);box-shadow:0 0 60px rgba(147,75,255,.6)}
+.left p,.right p{font-size:18px;line-height:1.6;max-width:46ch;margin:0 0 22px}
+.right p{color:#A7A9C2}
+</style></head><body>
+<div class="nav"><span class="word">add<span class="grad">magic</span></span><span class="links"><span>Solutions</span><span>How it works</span><span>About</span><span>Contact</span></span><span class="cta">Let's talk ↗</span></div>
+<div class="stage">
+  <div class="seam"></div>
+  <div class="rabbit"></div>
+  <div class="half left">
+    <div class="label">A Tuesday, manual</div>
+    <h1>Less manual.</h1>
+    <p>The marketing lead's list at a company of fifty people, before.</p>
+    <ul>
+      <li>Export new HubSpot leads, score them by hand</li>
+      <li>Write 14 follow-up emails, one by one</li>
+      <li>Resize 6 creatives for Meta and LinkedIn</li>
+      <li>Copy ad numbers into the Monday sheet</li>
+      <li>Explain the numbers to the managing director</li>
+    </ul>
+  </div>
+  <div class="half right">
+    <div class="label">The same Tuesday, on addmagic</div>
+    <h1 class="grad">More magic.</h1>
+    <p>Automations built inside the tools you already pay for, with a human deciding where it matters.</p>
+    <ul>
+      <li><b></b>Leads enriched, scored and routed <span class="stamp on">ran 06:10</span></li>
+      <li><b></b>14 follow-ups drafted in your voice <span class="stamp">awaiting review</span></li>
+      <li><b></b>Creatives resized, captions drafted <span class="stamp on">ran 06:30</span></li>
+      <li><b></b>Monday numbers explained in plain language <span class="stamp on">sent 07:30</span></li>
+    </ul>
+    <span class="btn">See what we automate ↗</span><span class="ghost">How it works</span>
+  </div>
+</div>
+</body></html>

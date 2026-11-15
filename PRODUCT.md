@@ -26,6 +26,8 @@ Work runs in four phases: Discover (map the client's tools, handovers and time s
 
 - Four service lines: lead nurturing, campaign workflows, creative operations, reporting intelligence.
 - Static website (plain HTML, CSS, JavaScript) hosted on GitHub Pages at https://b777-7ao.github.io/addmagic/, bilingual DE/EN via an in-page dictionary, dark and light theme. No build step, no framework, no backend, no cookies, no analytics.
+- Site structure since 19.10.2026 (v2): home (index.html, "The Night Shift": one labelled example night of automations, 22:00 to 07:30), solutions.html (four one-page flow sheets), process.html (the four phases), about.html, contact.html, legal.html. Every scenario, routing row, format list, copy variant and morning note on the site is illustrative and labelled "Illustration"; none of it is client data.
+- Go-live gate (19.10.2026): every primary action is a mailto to hello@addmagic.de, which does not resolve yet. Do not publish a new version until the public email is confirmed or replaced.
 - Terminology: "automation" / "Automatisierung", "flow" / "Ablauf", "human review" / "Prüfung durch Menschen". Formal "Sie" in German.
 - Undecided: the public email address (hello@addmagic.de is a placeholder, addmagic.de does not resolve yet), the domain, the LinkedIn company URL, the VAT ID in the Impressum, any booking or contact-form tool.
 
