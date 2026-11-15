@@ -29,7 +29,7 @@
 .b1{bottom:14vh}
 .b2{left:auto;right:max(24px,calc((100vw - var(--container)) / 2));top:38vh}
 .b3{left:50%;margin-left:calc(min(30rem,calc(100vw - 48px)) / -2);bottom:9vh;text-align:center}
-.b2{text-shadow:0 2px 30px rgba(7,7,13,.9)}
+.story-stage.dark .b2{text-shadow:0 2px 30px rgba(7,7,13,.9)}
 .beat-word{font-family:var(--display);font-weight:600;font-size:clamp(3rem,7vw,6.4rem);letter-spacing:-.045em;line-height:1}
 .beat-text{margin-top:16px;font-size:1.2rem;line-height:1.5;color:var(--muted);text-wrap:pretty}
 .story-dots{position:absolute;z-index:2;right:max(20px,calc((100vw - var(--container)) / 2));bottom:5vh;display:flex;gap:8px;list-style:none;margin:0;padding:0}
@@ -50,6 +50,9 @@
   .story-hint{display:none}
   .story-fallback{right:50%;top:30%;transform:translate(50%,-50%);height:42vh}
 }
+.story-net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0}
+.story-net line{stroke-width:1.2;opacity:.55}
+.story.flat .story-net{display:none}
 .story-nodes{position:absolute;inset:0;z-index:1;list-style:none;margin:0;padding:0;pointer-events:none}
 .story-nodes li{position:absolute;left:0;top:0;opacity:0;will-change:transform}
 .story-nodes span{position:absolute;left:14px;top:-.7em;white-space:nowrap;font-family:var(--display);font-weight:500;font-size:.9rem;color:var(--text)}
