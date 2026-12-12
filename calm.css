@@ -140,3 +140,9 @@
   .brand-mark { width: 41px; height: 43px; }
   .brand-word { font-size: 23px; }
 }
+
+/* ---------- the original logo, 1:1 (12.12.2026) ----------
+   assets/logo-lockup.webp is Julian's approved artwork (rabbit + custom wordmark with its glow), taken from the
+   black-background original in creative/logo-original; only the black was turned into transparency. */
+.brand-lockup { display: block; height: 62px; width: auto; margin-left: -8px; }
+@media (max-width: 760px) { .brand-lockup { height: 50px; margin-left: -6px; } }

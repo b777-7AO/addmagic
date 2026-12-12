@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "21"  # cache-buster for css/js
+V = "22"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -350,8 +350,7 @@ def header(current):
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="addmagic home">
-      <img class="brand-mark" src="assets/rabbit.png" alt="" width="53" height="55">
-      <span class="brand-word"><span>add</span><span class="grad">magic</span></span>
+      <img class="brand-lockup" src="assets/logo-lockup.webp" alt="addmagic" width="651" height="220">
     </a>
     <nav class="links" aria-label="Main">{links}</nav>
     <div class="controls">
