@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "22"  # cache-buster for css/js
+V = "23"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -490,7 +490,8 @@ def build_home():
     steps = "".join(
         f'<li><h3 data-i18n="how.{n}.t">{K[f"how.{n}.t"][0]}</h3><p data-i18n="how.{n}.p">{K[f"how.{n}.p"][0]}</p></li>' for n in (1, 2, 3))
     gallery = "".join(f'<li>{work_card(w)}</li>' for w in WORK[:3])
-    body = f"""<section class="calm-hero" aria-labelledby="hero-title">
+    body = f"""<section class="calm-hero dark" aria-labelledby="hero-title">
+  <div class="sky" aria-hidden="true"><i class="sky-glow sky-glow-a"></i><i class="sky-glow sky-glow-b"></i><span class="sky-orbit sky-orbit-1"><i></i></span><span class="sky-orbit sky-orbit-2"><i></i></span></div>
   <div class="container">
     <div>
       <h1 id="hero-title"><span data-i18n="hero.l1">Less manual.</span><span data-i18n="hero.l2">More magic.</span></h1>

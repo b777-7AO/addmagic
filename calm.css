@@ -146,3 +146,59 @@
    black-background original in creative/logo-original; only the black was turned into transparency. */
 .brand-lockup { display: block; height: 62px; width: auto; margin-left: -8px; }
 @media (max-width: 760px) { .brand-lockup { height: 50px; margin-left: -6px; } }
+
+/* ---------- logo: optically centred on the wordmark ----------
+   In the artwork the rabbit is taller than the word, so the picture's middle is above the word's middle.
+   Lifting it 6 px puts the word on the same line as the menu links. */
+.brand-lockup { height: 60px; transform: translateY(-6px); }
+@media (max-width: 760px) { .brand-lockup { height: 48px; transform: translateY(-5px); } }
+
+/* ---------- entrance: the home page opens on a midnight sky with the logo's orbit of light ----------
+   One slow scene, no scroll tricks: two tilted rings (the ring the rabbit rises from), a point of light
+   travelling along each, and the two brand glows. The page turns light again below it. */
+.calm-hero.dark { position: relative; overflow: hidden; isolation: isolate; background: #07070D; color: var(--text);
+  min-height: min(100vh, 900px); display: flex; align-items: center; border-radius: 0 0 44px 44px;
+  padding: calc(var(--nav-h) + clamp(40px, 8vh, 96px)) 0 clamp(64px, 10vh, 120px); }
+.calm-hero.dark .container { position: relative; z-index: 1; width: min(var(--container), calc(100% - 48px)); align-items: center; }
+.calm-hero.dark .lead { color: #C9CBE0; }
+.calm-hero.dark .need { background: rgba(23, 24, 39, .72); border-color: rgba(255, 255, 255, .12); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.calm-hero.dark .need li + li { border-color: rgba(255, 255, 255, .09); }
+.calm-hero.dark .need a:hover, .calm-hero.dark .need button:hover, .calm-hero.dark .need a:focus-visible, .calm-hero.dark .need button:focus-visible { background: rgba(255, 255, 255, .07); color: #fff; }
+.calm-hero.dark .need a:hover .icon, .calm-hero.dark .need button:hover .icon { color: #fff; }
+
+.sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sky-glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+.sky-glow-a { width: 46vmax; height: 46vmax; left: -14vmax; bottom: -22vmax; background: #1F6BFF; }
+.sky-glow-b { width: 42vmax; height: 42vmax; right: -10vmax; top: -18vmax; background: #A23BFF; opacity: .5; }
+.sky-orbit { position: absolute; left: 72%; top: 54%; width: 118vmin; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; transform: rotateX(72deg) rotateZ(-16deg);
+  border: 2px solid transparent; background: linear-gradient(100deg, #32B7FF, #575CFF 48%, #E84DFF) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  opacity: .8; animation: sky-in 1.8s var(--ease) both; }
+.sky-orbit-2 { width: 78vmin; border-width: 1.5px; opacity: .45; transform: rotateX(72deg) rotateZ(-16deg) translateY(7vmin); animation-delay: .15s; }
+/* the travelling light sits outside the masked ring, on its own layer */
+.sky-orbit i { display: none; }
+.sky::after, .sky::before { content: ""; position: absolute; left: 72%; top: 54%; width: 118vmin; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; transform: rotateX(72deg) rotateZ(-16deg);
+  background: conic-gradient(from var(--a, 0deg), transparent 0 78%, rgba(120, 190, 255, .0) 80%, rgba(255, 255, 255, .95) 99.2%, transparent 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px), #000 calc(100% - 1px), transparent 100%); mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px), #000 calc(100% - 1px), transparent 100%);
+  filter: drop-shadow(0 0 10px rgba(140, 120, 255, .9)); animation: sky-run 11s linear infinite, sky-in 1.8s var(--ease) both; }
+.sky::before { width: 78vmin; transform: rotateX(72deg) rotateZ(-16deg) translateY(7vmin); animation-duration: 16s, 1.8s; animation-direction: reverse, normal; opacity: .7; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sky-run { to { --a: 360deg; } }
+@keyframes sky-in { from { opacity: 0; scale: .82; } }
+
+/* the words arrive once, after the light */
+.calm-hero.dark h1 span, .calm-hero.dark .lead, .calm-hero.dark .hero-cta, .calm-hero.dark .need { animation: rise .9s var(--ease) both; }
+.calm-hero.dark h1 span:nth-child(1) { animation-delay: .25s; }
+.calm-hero.dark h1 span:nth-child(2) { animation-delay: .38s; }
+.calm-hero.dark .lead { animation-delay: .55s; }
+.calm-hero.dark .hero-cta { animation-delay: .68s; }
+.calm-hero.dark .need { animation-delay: .6s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@media (max-width: 900px) {
+  .calm-hero.dark { min-height: 0; border-radius: 0 0 28px 28px; }
+  .sky-orbit, .sky::after, .sky::before { left: 70%; top: 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky::after, .sky::before { animation: none; }
+  .sky-orbit, .calm-hero.dark h1 span, .calm-hero.dark .lead, .calm-hero.dark .hero-cta, .calm-hero.dark .need { animation: none; }
+}
