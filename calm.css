@@ -126,3 +126,17 @@
   .brand-mark { width: 47px; height: 48px; }
   .brand-word { font-size: 26px; }
 }
+
+/* ---------- navbar: option B, the night capsule (chosen 12.12.2026) ----------
+   The kit's midnight ground as one floating capsule; the light page shows around it. */
+:root { --nav-h: 100px; }
+.nav, .nav.scrolled, .nav.dark { background: transparent; border-bottom: 0; top: 14px; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+.nav-inner { pointer-events: auto; height: 72px; width: min(1120px, calc(100% - 48px)); padding: 0 12px 0 16px; border-radius: 999px; background: #0A0A12; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 18px 44px -18px rgba(13, 14, 25, .7); }
+.menu-open .nav-inner { box-shadow: none; border-color: rgba(255, 255, 255, .16); }
+@media (max-width: 760px) {
+  :root { --nav-h: 86px; }
+  .nav, .nav.scrolled, .nav.dark { top: 10px; }
+  .nav-inner { height: 62px; width: calc(100% - 20px); padding: 0 8px 0 10px; gap: 8px; }
+  .brand-mark { width: 41px; height: 43px; }
+  .brand-word { font-size: 23px; }
+}
