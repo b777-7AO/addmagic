@@ -127,6 +127,15 @@
         ],
         "createdAt": "2026-10-19T19:43:36.663Z",
         "reason": "brand kit v3 (PRODUCT.md Brand Commitments, Julian 19.10.2026): glow on the rabbit and the luminous pill button is a binding brand exception"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "calm.css"
+        ],
+        "createdAt": "2026-12-12T16:40:03.008Z",
+        "reason": "Brand logo wordmark: the gradient on 'magic' is copied from the user's brand kit (addmagic-brand-kit.zip); user asked on 12.12.2026 to keep the logo exactly as the original"
       }
     ]
   }
