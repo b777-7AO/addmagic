@@ -202,3 +202,8 @@
   .sky::after, .sky::before { animation: none; }
   .sky-orbit, .calm-hero.dark h1 span, .calm-hero.dark .lead, .calm-hero.dark .hero-cta, .calm-hero.dark .need { animation: none; }
 }
+
+/* The entrance ends higher, as on the DAS site: it is as tall as its content, so the rounded bottom corners
+   and the start of the next section are already in view on the first screen. */
+.calm-hero.dark { min-height: 0; padding: calc(var(--nav-h) + clamp(28px, 5vh, 56px)) 0 clamp(44px, 7vh, 76px); }
+.calm-hero.dark + .calm-sec { padding-top: clamp(40px, 6vh, 72px); }
