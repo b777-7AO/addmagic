@@ -208,10 +208,7 @@
 .calm-hero.dark { min-height: 0; padding: calc(var(--nav-h) + clamp(28px, 5vh, 56px)) 0 clamp(44px, 7vh, 76px); }
 .calm-hero.dark + .calm-sec { padding-top: clamp(40px, 6vh, 72px); }
 
-/* a bit more: tighter rows in the card and less air above and below */
-.calm-hero.dark { padding: calc(var(--nav-h) + clamp(10px, 2vh, 22px)) 0 clamp(30px, 4.5vh, 46px); }
-.calm-hero.dark .need { padding: 6px 8px 8px; }
-.calm-hero.dark .need h2 { padding: 13px 18px 6px; }
-.calm-hero.dark .need a, .calm-hero.dark .need button { padding: 12px 18px; min-height: 48px; font-size: 1.14rem; }
-.calm-hero.dark .lead { margin-top: 20px; }
-.calm-hero.dark .hero-cta { margin-top: 26px; }
+/* The entrance reaches almost to the bottom of the first screen: a strip of the light page stays visible under
+   it, so both rounded corners always show, whatever the size of the window. */
+.calm-hero.dark { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); padding: calc(var(--nav-h) + clamp(28px, 5vh, 56px)) 0 clamp(44px, 7vh, 76px); }
+@media (max-width: 900px) { .calm-hero.dark { min-height: 0; } }
