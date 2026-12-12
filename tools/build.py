@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "23"  # cache-buster for css/js
+V = "24"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -329,7 +329,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 HEAD_SCRIPT = """<script>
-(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l}catch(e){}})();
+(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;if(!sessionStorage.getItem('am-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('am-loading')}catch(e){}})();
 </script>"""
 
 NAV = [("services.html", "nav.services"), ("work.html", "nav.work"), ("process.html", "nav.process"), ("about.html", "nav.about")]
@@ -345,6 +345,7 @@ def header(current):
         f'<li><a href="{h}"{" aria-current=page" if h == current else ""}><span data-i18n="{k}">{K[k][0]}</span></a></li>'
         for h, k in ALL)
     return f"""{SPRITE}
+<div class="am-loader" aria-hidden="true"><span class="am-loader-disc"><svg viewBox="0 0 120 120"><ellipse class="am-loader-ring" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)"/><ellipse class="am-loader-run" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)" pathLength="100"/></svg></span></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">

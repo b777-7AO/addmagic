@@ -212,3 +212,15 @@
    it, so both rounded corners always show, whatever the size of the window. */
 .calm-hero.dark { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); padding: calc(var(--nav-h) + clamp(28px, 5vh, 56px)) 0 clamp(44px, 7vh, 76px); }
 @media (max-width: 900px) { .calm-hero.dark { min-height: 0; } }
+
+/* ---------- loader (first visit of a session): the logo's orbit ring, white, spinning in a black disc ---------- */
+.am-loader { display: none; }
+.am-loading .am-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 400; background: #07070D; transition: opacity .6s var(--ease); }
+.am-loading.am-loaded .am-loader { opacity: 0; pointer-events: none; }
+.am-loader-disc { width: 132px; height: 132px; border-radius: 50%; background: #000; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 60px rgba(120, 90, 255, .35); display: grid; place-items: center; }
+.am-loader-disc svg { width: 104px; height: 104px; overflow: visible; }
+.am-loader-ring { fill: none; stroke: rgba(255, 255, 255, .18); stroke-width: 3; }
+.am-loader-run { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 26 74; animation: am-run 1.05s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .8)); }
+@keyframes am-run { to { stroke-dashoffset: -100; } }
+.am-loading body { overflow: hidden; }
+.am-confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 390; pointer-events: none; }

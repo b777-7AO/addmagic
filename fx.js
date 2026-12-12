@@ -19,6 +19,30 @@
   try { sessionStorage.removeItem('am-portal'); } catch (e) {}
   addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('menu-open'); });
 
+  /* ---------- first visit of a session: a short loader, then one burst of confetti ---------- */
+  if (root.classList.contains('am-loading')) {
+    const t0 = performance.now(); let done = false;
+    const confetti = () => {
+      const c = document.createElement('canvas'); c.className = 'am-confetti'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+      const dpr = Math.min(2, devicePixelRatio || 1), W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr, g = c.getContext('2d');
+      const cols = ['#32B7FF', '#575CFF', '#934BFF', '#E84DFF', '#FFFFFF'];
+      const P = Array.from({ length: lite ? 90 : 170 }, () => { const a = Math.random() * Math.PI * 2, v = (6 + Math.random() * 15) * dpr;
+        return { x: W / 2, y: H / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5 * dpr, w: (5 + Math.random() * 7) * dpr, h: (3 + Math.random() * 5) * dpr, r: Math.random() * 6.28, vr: (Math.random() - .5) * .5, c: cols[(Math.random() * cols.length) | 0], round: Math.random() < .25 }; });
+      const start = performance.now();
+      const tick = now => { const t = (now - start) / 1000; g.clearRect(0, 0, W, H);
+        P.forEach(p => { p.vx *= .985; p.vy = p.vy * .985 + .32 * dpr; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          g.save(); g.globalAlpha = Math.max(0, 1 - t / 2.1); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c;
+          if (p.round) { g.beginPath(); g.arc(0, 0, p.h, 0, 6.28); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.4 + 0.6 * Math.abs(Math.cos(p.r * 2)))); g.restore(); });
+        if (t < 2.1) requestAnimationFrame(tick); else c.remove(); };
+      requestAnimationFrame(tick);
+    };
+    const finish = () => { if (done) return; done = true;
+      setTimeout(() => { root.classList.add('am-loaded'); try { sessionStorage.setItem('am-seen', '1'); } catch (e) {}
+        confetti(); setTimeout(() => root.classList.remove('am-loading', 'am-loaded'), 700); }, Math.max(0, 900 - (performance.now() - t0))); };
+    if (document.readyState === 'complete') finish(); else addEventListener('load', finish, { once: true });
+    setTimeout(finish, 3000);   // never hold the page for a slow file
+  }
+
   /* ---------- menu overlay ---------- */
   const menu = $('#menu'), menuBtn = $('#menuBtn');
   if (menu && menuBtn) {
