@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "17"  # cache-buster for css/js
+V = "20"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -350,6 +350,7 @@ def header(current):
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="addmagic home">
+      <img class="brand-mark" src="assets/rabbit.png" alt="" width="38" height="41">
       <span class="brand-word"><span>add</span><span class="grad">magic</span></span>
     </a>
     <nav class="links" aria-label="Main">{links}</nav>
@@ -398,6 +399,8 @@ def footer():
 <button class="guide-tab" id="guideTab" type="button" aria-expanded="false" aria-controls="guide">
   <span class="guide-tab-rabbit" aria-hidden="true"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" decoding="async"></span>
   <span class="guide-tab-label" data-i18n="g.tab">{K["g.tab"][0]}</span>
+  <img class="guide-tab-paw guide-tab-paw-l" src="assets/guide-paw-l.webp" alt="" width="82" height="68" aria-hidden="true">
+  <img class="guide-tab-paw guide-tab-paw-r" src="assets/guide-paw-r.webp" alt="" width="78" height="64" aria-hidden="true">
 </button>
 <aside class="guide" id="guide" role="dialog" aria-labelledby="guideTitle" aria-hidden="true" inert>
   <button class="guide-close" type="button" aria-label="{K["g.close"][0]}" data-i18n-aria="g.close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>

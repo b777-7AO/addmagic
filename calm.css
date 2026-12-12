@@ -4,8 +4,6 @@
 
 @view-transition { navigation: none; }
 .progress, .portal, .cursor, .loader, .foot-word { display: none !important; }
-.brand-mark { display: none; }
-.brand-word { font-size: 1.45rem; }
 .kinetic .w > i, .kinetic .c { transform: none !important; opacity: 1 !important; filter: none !important; }
 .btn, .btn:hover { transform: none; }
 
@@ -71,9 +69,13 @@
 .guide-tab { position: fixed; right: 18px; bottom: 18px; z-index: 130; display: flex; align-items: flex-end; gap: 0; padding: 0; }
 .guide-tab-label { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px 0 20px; border-radius: var(--pill); background: #0D0E19; color: #fff; border: 1px solid rgba(255, 255, 255, .2); font-weight: 600; font-size: .95rem; box-shadow: 0 10px 30px -10px rgba(13, 14, 25, .5); transition: background .2s; }
 .guide-tab:hover .guide-tab-label, .guide-tab:focus-visible .guide-tab-label { background: #23254a; }
-.guide-tab-rabbit { position: absolute; right: 14px; bottom: 44px; width: 58px; height: 52px; overflow: hidden; pointer-events: none; }
-.guide-tab-rabbit img { width: 58px; height: auto; transform: translateY(10px); transition: transform .45s var(--ease); }
+.guide-tab-rabbit { position: absolute; right: 14px; bottom: 46px; width: 58px; height: 58px; overflow: hidden; pointer-events: none; }
+.guide-tab-rabbit img { width: 58px; height: auto; transform: translateY(7px); transition: transform .45s var(--ease); }
 .guide-tab:hover .guide-tab-rabbit img, .guide-tab:focus-visible .guide-tab-rabbit img { transform: translateY(0); }
+/* his paws hold on to the top edge of the button; the head rises behind them on hover */
+.guide-tab-paw { position: absolute; bottom: 41px; width: 13px; height: auto; z-index: 2; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(13, 14, 25, .35)); }
+.guide-tab-paw-l { right: 51px; }
+.guide-tab-paw-r { right: 22px; }
 .guide-open .guide-tab { opacity: 0; pointer-events: none; }
 .menu-open .guide-tab { display: none; }
 
