@@ -52,7 +52,7 @@
 }
 
 /* ---------- header: four links are enough on a wide screen; the menu button is for phones ---------- */
-@media (min-width: 901px) { .menu-btn { display: none; } }
+@media (min-width: 1101px) { .menu-btn { display: none; } }
 
 /* ---------- menu: the note sits alone now ---------- */
 .menu-rabbit { display: none; }
@@ -109,3 +109,20 @@
 }
 
 @media (min-width: 901px) { .foot-up { margin-right: 150px; } }
+
+/* ---------- header and logo as in the brand kit (addmagic-brand-kit.zip, 18.10.2026) ----------
+   The rabbit is made for midnight: its glow only reads on a dark ground. So the header is the kit's dark bar,
+   with the kit's own logo measures: icon 53 x 55, gap 5, wordmark 29 px at -0.05em, "magic" in the kit gradient. */
+:root { --nav-h: 84px; }
+.nav, .nav.scrolled { --text: #F8F9FF; --muted: #AEB0C5; --muted-2: #7E81A0; --stroke: rgba(255, 255, 255, .075); --stroke-2: rgba(255, 255, 255, .18); --bg: #07070D; --raised-2: #1D1E31;
+  color: var(--text); background: #0A0A12; border-bottom: 1px solid rgba(255, 255, 255, .075); }
+.brand { gap: 5px; white-space: nowrap; }
+.brand-mark { display: block; width: 53px; height: 55px; object-fit: contain; filter: drop-shadow(0 0 9px rgba(119, 70, 255, .4)); }
+.brand-word { font-size: 29px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+.brand-word .grad { background: linear-gradient(100deg, #fff 0%, #c5c4ff 34%, #aa55ff 67%, #67bdff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav .links a { font-weight: 600; }
+@media (max-width: 760px) {
+  :root { --nav-h: 74px; }
+  .brand-mark { width: 47px; height: 48px; }
+  .brand-word { font-size: 26px; }
+}
