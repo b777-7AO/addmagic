@@ -12,12 +12,43 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "16"  # cache-buster for css/js
+V = "17"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
 # --------------------------------------------------------------------------
 K = {
+    # calm home + rabbit guide (12.12.2026)
+    "home.lead": ("We set up AI, websites and marketing so your team has less to do by hand. Tell us what you need and we take it from there.",
+                  "Wir richten KI, Websites und Marketing so ein, dass Ihr Team weniger von Hand erledigen muss. Sagen Sie uns, was Sie brauchen. Den Rest übernehmen wir."),
+    "need.h": ("What do you need?", "Was brauchen Sie?"),
+    "need.ai": ("Less repetitive work", "Weniger Routinearbeit"),
+    "need.web": ("A new website", "Eine neue Website"),
+    "need.seo": ("To be found on Google", "Bei Google gefunden werden"),
+    "need.mkt": ("Marketing that keeps running", "Marketing, das läuft"),
+    "need.brand": ("A brand that fits", "Eine Marke, die passt"),
+    "need.unsure": ("Not sure yet? Ask the rabbit", "Noch unsicher? Fragen Sie den Hasen"),
+    "how.h": ("How it works", "So läuft es ab"),
+    "how.1.t": ("You tell us", "Sie erzählen"),
+    "how.1.p": ("What takes too long, what gets forgotten, what you would rather not do by hand.", "Was zu lange dauert, was liegen bleibt, was Sie nicht mehr von Hand erledigen möchten."),
+    "how.2.t": ("We suggest a first step", "Wir schlagen den ersten Schritt vor"),
+    "how.2.p": ("One thing to fix first, explained in plain language, before anything is built.", "Eine Sache, die zuerst angegangen wird, verständlich erklärt, bevor etwas gebaut wird."),
+    "how.3.t": ("We build it and stay", "Wir setzen um und bleiben"),
+    "how.3.p": ("We set it up, test it with you and stay until it runs in your daily work.", "Wir richten es ein, testen es mit Ihnen und bleiben, bis es in Ihrem Alltag läuft."),
+    "how.more": ("The process in detail", "Der Ablauf im Detail"),
+    "g.tab": ("Need a hand?", "Hilfe gesucht?"),
+    "g.title": ("Hi, I'm the addmagic rabbit.", "Hallo, ich bin der addmagic-Hase."),
+    "g.hello": ("Tell me what you are looking for and I will take you there.", "Sagen Sie mir, was Sie suchen. Ich bringe Sie hin."),
+    "g.found": ("This is where I would look:", "Hier würde ich nachsehen:"),
+    "g.none": ("I could not find that on the site. The team can help you directly.", "Dazu finde ich auf der Website nichts. Das Team hilft Ihnen direkt weiter."),
+    "g.me": ("That is me. Now, what can I find for you?", "Das bin ich. Und was darf ich für Sie finden?"),
+    "g.label": ("What are you looking for?", "Was suchen Sie?"),
+    "g.ph": ("For example: website, automation, contact", "Zum Beispiel: Website, Automatisierung, Kontakt"),
+    "g.ask": ("Write to the team", "Dem Team schreiben"),
+    "g.ask.p": ("A short message is enough. You get a reply from a person.", "Eine kurze Nachricht genügt. Sie bekommen eine Antwort von einem Menschen."),
+    "g.close": ("Close the guide", "Hilfe schließen"),
+    "g.note": ("The rabbit searches this website. It is not a chatbot and sends nothing anywhere.", "Der Hase durchsucht diese Website. Er ist kein Chatbot und sendet nichts weiter."),
+    "g.peek": ("Open the site guide", "Hilfe öffnen"),
     "skip": ("Skip to content", "Zum Inhalt springen"),
     "nav.home": ("Home", "Start"),
     "nav.services": ("Services", "Leistungen"),
@@ -298,13 +329,10 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 HEAD_SCRIPT = """<script>
-(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;
-var p=sessionStorage.getItem('am-portal');if(p){p=JSON.parse(p);d.style.setProperty('--px',p.x+'px');d.style.setProperty('--py',p.y+'px');d.classList.add('arriving')}
-if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
+(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l}catch(e){}})();
 </script>"""
 
-NAV = [("services.html", "nav.services"), ("work.html", "nav.work"), ("about.html", "nav.about"),
-       ("insights.html", "nav.insights"), ("contact.html", "nav.contact")]
+NAV = [("services.html", "nav.services"), ("work.html", "nav.work"), ("process.html", "nav.process"), ("about.html", "nav.about")]
 ALL = [("index.html", "nav.home"), ("services.html", "nav.services"), ("work.html", "nav.work"), ("process.html", "nav.process"),
        ("about.html", "nav.about"), ("insights.html", "nav.insights"), ("contact.html", "nav.contact")]
 SCN = ["leads", "campaigns", "creative", "reporting"]
@@ -318,12 +346,10 @@ def header(current):
         for h, k in ALL)
     return f"""{SPRITE}
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="addmagic home">
-      <img class="brand-mark" src="assets/rabbit.png" alt="" width="38" height="41">
       <span class="brand-word"><span>add</span><span class="grad">magic</span></span>
     </a>
     <nav class="links" aria-label="Main">{links}</nav>
@@ -332,7 +358,7 @@ def header(current):
         <button type="button" data-lang="de" aria-pressed="false">DE</button>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
-      <a class="btn btn-nav" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-nav" href="contact.html"><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-btn-label" data-i18n="nav.menu">Menu</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -344,7 +370,6 @@ def header(current):
   <div class="menu-inner">
     <nav aria-label="All pages"><ul class="menu-links">{big}</ul></nav>
     <div class="menu-side">
-      <div class="menu-rabbit" aria-hidden="true"><span class="orbit"></span><img src="assets/rabbit.png" alt="" width="895" height="967"></div>
       <p class="menu-note" data-i18n="menu.note">{K["menu.note"][0]}</p>
       <a class="menu-mail" href="mailto:hello@addmagic.de">hello@addmagic.de</a>
     </div>
@@ -357,12 +382,12 @@ def footer():
     word = "".join(f'<span style="--i:{i}">{c}</span>' for i, c in enumerate("addmagic"))
     links = "".join(f'<a href="{h}" data-i18n="{k}">{K[k][0]}</a>' for h, k in ALL[1:])
     return f"""<footer class="footer fx-footer dark">
+  <div class="foot-peek"><button type="button" data-guide-open aria-label="{K["g.peek"][0]}" data-i18n-aria="g.peek"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" loading="lazy" decoding="async"></button></div>
   <div class="container">
     <div class="foot-top">
       <p class="foot-line" data-i18n="ft.line">{K["ft.line"][0]}</p>
-      <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <p class="foot-word" aria-hidden="true">{word}</p>
     <div class="foot-bottom">
       <nav class="footer-links" aria-label="Footer">{links}<a href="legal.html#impressum" data-i18n="ft.imprint">Imprint</a><a href="legal.html#datenschutz" data-i18n="ft.privacy">Privacy</a></nav>
       <p class="footer-note">© 2026 AddMagic UG (haftungsbeschränkt) · Bensheim</p>
@@ -370,9 +395,23 @@ def footer():
     </div>
   </div>
 </footer>
-<div class="portal" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i class="cursor-ring"></i><b class="cursor-label"></b></div>
-<div class="loader dark" aria-hidden="true"><div class="loader-ring"><img src="assets/rabbit.png" alt="" width="895" height="967"></div></div>
+<button class="guide-tab" id="guideTab" type="button" aria-expanded="false" aria-controls="guide">
+  <span class="guide-tab-rabbit" aria-hidden="true"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" decoding="async"></span>
+  <span class="guide-tab-label" data-i18n="g.tab">{K["g.tab"][0]}</span>
+</button>
+<aside class="guide" id="guide" role="dialog" aria-labelledby="guideTitle" aria-hidden="true" inert>
+  <button class="guide-close" type="button" aria-label="{K["g.close"][0]}" data-i18n-aria="g.close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <div class="guide-head">
+    <div class="guide-face" aria-hidden="true"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" loading="lazy" decoding="async"></div>
+    <p class="guide-bubble"><b id="guideTitle" data-i18n="g.title">{K["g.title"][0]}</b><span class="guide-say" aria-live="polite">{K["g.hello"][0]}</span></p>
+  </div>
+  <form autocomplete="off">
+    <label for="guideInput" data-i18n="g.label">{K["g.label"][0]}</label>
+    <input class="guide-input" id="guideInput" type="search" placeholder="{K["g.ph"][0]}" data-i18n-ph="g.ph">
+  </form>
+  <ul class="guide-results"></ul>
+  <p class="guide-note" data-i18n="g.note">{K["g.note"][0]}</p>
+</aside>
 """
 
 
@@ -404,6 +443,7 @@ def page(file, title_en, title_de, desc, body, css=(), js=(), cls="", module="")
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css?v={V}">
 <link rel="stylesheet" href="fx.css?v={V}">
+<link rel="stylesheet" href="calm.css?v={V}">
 {extra_css}{HEAD_SCRIPT}
 </head>
 <body class="{cls}">
@@ -415,6 +455,7 @@ def page(file, title_en, title_de, desc, body, css=(), js=(), cls="", module="")
 <script src="i18n.js?v={V}" defer></script>
 <script src="app.js?v={V}" defer></script>
 <script src="fx.js?v={V}" defer></script>
+<script src="guide.js?v={V}" defer></script>
 {extra_js}</body>
 </html>
 """
@@ -441,121 +482,59 @@ def work_card(w, cls="work-card"):
 # Home
 # --------------------------------------------------------------------------
 def build_home():
-    nodes = "".join(
-        f'<button class="co-node" type="button" role="tab" id="co-tab-{sid}" aria-controls="co-panel" aria-selected="{"true" if i == 0 else "false"}" data-service="{sid}" data-i="{i}" style="--c:{col}">'
-        f'<i aria-hidden="true"></i><span data-i18n="sv.{sid}.t">{K[f"sv.{sid}.t"][0]}</span></button>'
-        for i, (sid, col) in enumerate(SERVICES))
-    panels = "".join(
-        f'<div class="co-detail" data-service="{sid}"{"" if i == 0 else " hidden"}>'
-        f'<h3 data-i18n="sv.{sid}.t">{K[f"sv.{sid}.t"][0]}</h3><p data-i18n="sv.{sid}.p">{K[f"sv.{sid}.p"][0]}</p>'
-        f'<p class="co-inc" data-i18n="co.includes">{K["co.includes"][0]}</p>{li_list(f"sv.{sid}.l")}</div>'
-        for i, (sid, col) in enumerate(SERVICES))
-
-    icons = ["i-form", "i-inbox", "i-crm", "i-cal", "i-chart", "i-check"]
-    ins = K["scn.leads.in"][0].split("|"); outs = K["scn.leads.out"][0].split("|")
-    chaos_cards = "".join(
-        f'<div class="ch-card" data-n="{i}" data-role="{"in" if i < 3 else "out"}" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#{icons[i]}"/></svg>'
-        f'<span class="ch-card-a">{(ins + outs)[i]}</span></div>' for i in range(6))
-    notes = "".join(f'<span class="ch-note" data-n="{i}" data-i18n="ch.n{i+1}">{K[f"ch.n{i+1}"][0]}</span>' for i in range(4))
-    tabs = "".join(
-        f'<button class="ch-tab" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-scn="{sc}"><span data-i18n="scn.{sc}.name">{K[f"scn.{sc}.name"][0]}</span></button>'
-        for i, sc in enumerate(SCN))
-
-    gallery = "".join(f'<li>{work_card(w)}</li>' for w in WORK)
-
-    body = f"""<section class="story" id="story" aria-labelledby="hero-title">
-  <div class="story-stage">
-    <canvas class="story-gl" id="rabbitGL" aria-hidden="true"></canvas>
-    <img class="story-fallback" src="assets/rabbit.png" alt="The addmagic rabbit rising out of its orbital ring" width="895" height="967">
-    <div class="story-copy beat b0 on">
-      <h1 id="hero-title" class="kinetic" data-split="chars"><span class="line" data-i18n="hero.l1">Less manual.</span><span class="line grad" data-i18n="hero.l2">More magic.</span></h1>
-      <p class="lead" data-i18n="hero.lead">{K["hero.lead"][0]}</p>
+    needs = "".join(
+        f'<li><a href="service-{sid}.html"><span data-i18n="need.{sid}">{K[f"need.{sid}"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>'
+        for sid, _ in SERVICES)
+    steps = "".join(
+        f'<li><h3 data-i18n="how.{n}.t">{K[f"how.{n}.t"][0]}</h3><p data-i18n="how.{n}.p">{K[f"how.{n}.p"][0]}</p></li>' for n in (1, 2, 3))
+    gallery = "".join(f'<li>{work_card(w)}</li>' for w in WORK[:3])
+    body = f"""<section class="calm-hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div>
+      <h1 id="hero-title"><span data-i18n="hero.l1">Less manual.</span><span data-i18n="hero.l2">More magic.</span></h1>
+      <p class="lead" data-i18n="home.lead">{K["home.lead"][0]}</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="hero.cta1">Start a project</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="work.html" data-magnetic><span data-i18n="hero.cta2">See the work</span></a>
+        <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="hero.cta1">Start a project</span></a>
+        <a class="btn btn-ghost btn-lg" href="work.html"><span data-i18n="hero.cta2">See the work</span></a>
       </div>
     </div>
-    <div class="story-copy beat b1"><p class="beat-word" data-i18n="s1.t">Ideas</p><p class="beat-text" data-i18n="s1.p">{K["s1.p"][0]}</p></div>
-    <div class="story-copy beat b2"><p class="beat-word" data-i18n="s2.t">Intelligence</p><p class="beat-text" data-i18n="s2.p">{K["s2.p"][0]}</p></div>
-    <div class="story-copy beat b3"><p class="beat-word" data-i18n="s3.t">Impact</p><p class="beat-text" data-i18n="s3.p">{K["s3.p"][0]}</p></div>
-    <ul class="story-nodes" aria-hidden="true">{"".join(f'<li><span data-i18n="sv.{sid}.t">{K[f"sv.{sid}.t"][0]}</span></li>' for sid, _ in SERVICES)}</ul>
-    <ol class="story-dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
-    <p class="story-hint" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></p>
+    <nav class="need" aria-labelledby="need-title">
+      <h2 id="need-title" data-i18n="need.h">{K["need.h"][0]}</h2>
+      <ul>{needs}
+        <li><button type="button" class="need-unsure" data-guide-open><span data-i18n="need.unsure">{K["need.unsure"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></li>
+      </ul>
+    </nav>
   </div>
 </section>
 
-<section class="section co" id="services" aria-labelledby="co-title">
-  <div class="container co-grid">
-    <div class="co-head">
-      <h2 id="co-title" class="kinetic" data-split="words" data-i18n="co.h">{K["co.h"][0]}</h2>
-      <p class="lead" data-i18n="co.lead">{K["co.lead"][0]}</p>
-    </div>
-    <div class="co-stage" data-cursor="orbit">
-      <canvas class="co-gl" id="liquidGL" aria-hidden="true"></canvas>
-      <svg class="co-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="co-nodes" role="tablist" aria-label="Services">{nodes}</div>
-    </div>
-    <div class="co-panel" id="co-panel" role="tabpanel" aria-live="polite">
-      {panels}
-      <a class="more" href="services.html"><span data-i18n="co.more">{K["co.more"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="section ch" id="workflow" aria-labelledby="ch-title">
+<section class="calm-sec" aria-labelledby="how-title">
   <div class="container">
-    <div class="ch-head">
-      <h2 id="ch-title" class="kinetic" data-split="words"><span data-i18n="ch.h1">Four systems.</span> <span class="grad" data-i18n="ch.h2">One connected loop.</span></h2>
-      <p class="lead" data-i18n="ch.lead">{K["ch.lead"][0]}</p>
-    </div>
-    <div class="ch-tabs" role="tablist" aria-label="Systems">{tabs}</div>
-    <div class="ch-stage dark" id="chaos" data-state="chaos">
-      <span class="chip ch-tag" data-i18n="ch.tag">Illustration</span>
-      <svg class="ch-wires" aria-hidden="true"></svg>
-      <span class="ch-col ch-col-in" data-i18n="ch.in">Your tools</span><span class="ch-col ch-col-out" data-i18n="ch.out">What you get</span>
-      <div class="ch-core" aria-hidden="true"><img src="assets/rabbit.png" alt="" width="895" height="967"><span data-i18n="ch.core">{K["ch.core"][0]}</span><b class="ch-review"><svg class="icon"><use href="#i-user"/></svg><span data-i18n="ch.review">Human review</span></b></div>
-      {chaos_cards}
-      {notes}
-    </div>
-    <div class="ch-foot">
-      <p class="ch-caption" aria-live="polite"><span class="ch-cap-a" data-i18n="ch.before">{K["ch.before"][0]}</span><span class="ch-cap-b"><strong id="chClaim">{K["scn.leads.claim"][0]}</strong> <span id="chDesc">{K["scn.leads.desc"][0]}</span></span></p>
-      <button class="btn btn-primary" id="chaosBtn" type="button" data-magnetic><span class="ch-go" data-i18n="ch.go">Connect the loop</span><span class="ch-reset" data-i18n="ch.reset">Scatter again</span></button>
-    </div>
-    <a class="more" href="solutions.html"><span data-i18n="ch.more">{K["ch.more"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+    <h2 id="how-title" data-i18n="how.h">{K["how.h"][0]}</h2>
+    <ol class="calm-steps">{steps}</ol>
+    <a class="more" href="process.html"><span data-i18n="how.more">{K["how.more"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
   </div>
 </section>
 
-<section class="statement" aria-hidden="true">
-  <p class="statement-row" data-drift="-1"><span>Less manual.</span><span class="grad">More magic.</span><span>Less manual.</span><span class="grad">More magic.</span></p>
-</section>
-
-<section class="section wk" id="work" aria-labelledby="wk-title">
-  <div class="container wk-head">
-    <div>
-      <h2 id="wk-title" class="kinetic" data-split="words" data-i18n="wk.h">{K["wk.h"][0]}</h2>
-      <p class="lead" data-i18n="wk.lead">{K["wk.lead"][0]}</p>
-    </div>
-    <div class="wk-ctrl">
-      <button class="round" type="button" id="wkPrev" aria-label="Previous project" data-i18n-aria="wk.prev"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <button class="round" type="button" id="wkNext" aria-label="Next project" data-i18n-aria="wk.next"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-    </div>
+<section class="calm-sec" aria-labelledby="wk-title">
+  <div class="container">
+    <h2 id="wk-title" data-i18n="wk.h">{K["wk.h"][0]}</h2>
+    <p class="lead" data-i18n="wk.lead">{K["wk.lead"][0]}</p>
+    <ul class="calm-work">{gallery}</ul>
+    <a class="more" href="work.html"><span data-i18n="wk.all">{K["wk.all"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
   </div>
-  <ul class="wk-rail" id="wkRail" data-cursor="drag" tabindex="0" aria-label="Projects">{gallery}</ul>
-  <div class="container"><a class="more" href="work.html"><span data-i18n="wk.all">{K["wk.all"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
 </section>
 
-<section class="section cl dark" aria-labelledby="cl-title">
-  <div class="cl-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="container cl-inner">
-    <h2 id="cl-title" class="kinetic" data-split="words" data-i18n="cl.h">{K["cl.h"][0]}</h2>
+<section class="calm-close dark" aria-labelledby="cl-title">
+  <div class="container">
+    <h2 id="cl-title" data-i18n="cl.h">{K["cl.h"][0]}</h2>
     <p class="lead" data-i18n="cl.p">{K["cl.p"][0]}</p>
-    <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="nav.cta">Let's talk</span></a>
     <a class="cl-mail" href="mailto:hello@addmagic.de">hello@addmagic.de</a>
   </div>
 </section>"""
     page("index.html", "addmagic · Less manual. More magic.", "addmagic · Weniger Handarbeit. Mehr Magie.",
          "addmagic is a creative technology and AI marketing agency in Bensheim, Germany: AI integration and automation, web design and development, SEO, digital marketing and branding.",
-         body, css=["home.css"], js=["home.js"], cls="home", module="rabbit3d.min.js")
+         body, cls="home calm")
 
 
 # --------------------------------------------------------------------------
@@ -612,7 +591,7 @@ def build_service_pages():
 <section class="container sp-grid">
   <div class="reveal"><h2 class="sp-h" data-i18n="sp.covers">{K["sp.covers"][0]}</h2>{li_list(f"sv.{sid}.l")}</div>
   <div class="reveal"><h2 class="sp-h" data-i18n="sp.start">{K["sp.start"][0]}</h2><p class="acc-p" data-i18n="sv.{sid}.start">{K[f"sv.{sid}.start"][0]}</p>
-    <a class="btn btn-primary" href="contact.html?topic={sid}" data-magnetic style="margin-top:28px"><span data-i18n="svp.talk">{K["svp.talk"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <a class="btn btn-primary" href="contact.html?topic={sid}" style="margin-top:28px"><span data-i18n="svp.talk">{K["svp.talk"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </section>
 {special}
 {related}
@@ -682,7 +661,7 @@ def build_work():
     <div class="case-body">
       <h2 data-i18n="cs.built">{K["cs.built"][0]}</h2>
       {li_list(f"w.{s}.built")}
-      <a class="btn btn-ghost" href="{w['url']}" target="_blank" rel="noopener" data-magnetic><span data-i18n="cs.live">{K["cs.live"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="{w['url']}" target="_blank" rel="noopener"><span data-i18n="cs.live">{K["cs.live"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
   {f'<div class="container"><figure class="case-shot"><div class="case-shot-win"><img src="{shot}" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="cs.shot">{K["cs.shot"][0]}</figcaption></figure></div>' if shot else ''}
@@ -702,12 +681,12 @@ def patch_existing():
         s = p.read_text(encoding="utf-8")
         # header: from the sprite (or skip link) to </header>, plus an already inserted menu overlay
         s = re.sub(r'<svg width="0" height="0".*?</header>\s*(<div class="menu.*?</div>\s*</div>\s*</div>\s*)?', lambda m: header(file), s, count=1, flags=re.S)
-        s = re.sub(r'<footer class="footer.*?</footer>\s*(<div class="portal".*?<div class="loader".*?</div></div>\s*)?', lambda m: footer(), s, count=1, flags=re.S)
+        s = re.sub(r'<footer class="footer.*?(?=<script src="(?:i18n|app)\.js)', lambda m: footer(), s, count=1, flags=re.S)
         s = re.sub(r"<script>\s*\(function\(\)\{try\{.*?</script>", lambda m: HEAD_SCRIPT, s, count=1, flags=re.S)
-        s = re.sub(r'href="styles\.css\?v=\d+">(\s*<link rel="stylesheet" href="fx\.css\?v=\d+">)?',
-                   f'href="styles.css?v={V}">\n<link rel="stylesheet" href="fx.css?v={V}">', s, count=1)
-        s = re.sub(r'(<script src="i18n\.js\?v=\d+" defer></script>\s*)?<script src="app\.js\?v=\d+" defer></script>(\s*<script src="fx\.js\?v=\d+" defer></script>)?',
-                   f'<script src="i18n.js?v={V}" defer></script>\n<script src="app.js?v={V}" defer></script>\n<script src="fx.js?v={V}" defer></script>', s, count=1)
+        s = re.sub(r'href="styles\.css\?v=\d+">(\s*<link rel="stylesheet" href="fx\.css\?v=\d+">)?(\s*<link rel="stylesheet" href="calm\.css\?v=\d+">)?',
+                   f'href="styles.css?v={V}">\n<link rel="stylesheet" href="fx.css?v={V}">\n<link rel="stylesheet" href="calm.css?v={V}">', s, count=1)
+        s = re.sub(r'(<script src="i18n\.js\?v=\d+" defer></script>\s*)?<script src="app\.js\?v=\d+" defer></script>(\s*<script src="fx\.js\?v=\d+" defer></script>)?(\s*<script src="guide\.js\?v=\d+" defer></script>)?',
+                   f'<script src="i18n.js?v={V}" defer></script>\n<script src="app.js?v={V}" defer></script>\n<script src="fx.js?v={V}" defer></script>\n<script src="guide.js?v={V}" defer></script>', s, count=1)
         s = s.replace('<body>', '<body class="inner">', 1)
         s = re.sub(r'<html lang="en" data-theme="\w+"', '<html lang="en" data-theme="light"', s, count=1)
         s = s.replace('<meta name="theme-color" content="#07070D">', '<meta name="theme-color" content="#F5F5FD">')
@@ -716,7 +695,27 @@ def patch_existing():
 
 def write_i18n():
     out = {"en": {k: v[0] for k, v in K.items()}, "de": {k: v[1] for k, v in K.items()}}
-    js = "/* generated by tools/build.py: do not edit by hand */\nwindow.AM_T=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.AM_HTML=" + json.dumps(HTML_KEYS) + ";\n"
+    G = []
+    def g(u, t, d, k, start=False):
+        G.append({"u": u, "t": {"en": t[0], "de": t[1]}, "d": {"en": d[0], "de": d[1]}, "k": {"en": k[0], "de": k[1]}, **({"start": 1} if start else {})})
+    KW = {"ai": ("ai automation automate workflow agent chatbot integration crm leads repetitive manual tasks reporting tools zapier make n8n", "ki automatisierung automatisieren workflow agent chatbot integration crm leads routine handarbeit aufgaben reporting tools"),
+          "web": ("website web page site design development shop landing configurator 3d relaunch build", "website webseite homepage seite design entwicklung shop landingpage konfigurator 3d relaunch bauen"),
+          "seo": ("seo google search ranking found visibility keywords organic traffic", "seo google suche ranking gefunden sichtbarkeit keywords organisch besucher"),
+          "mkt": ("marketing social media linkedin instagram campaign ads advertising content posts newsletter", "marketing social media linkedin instagram kampagne anzeigen werbung content beiträge newsletter"),
+          "brand": ("brand branding logo identity name design style guide creative strategy", "marke branding logo identität name design styleguide kreativ strategie")}
+    for sid, _ in SERVICES:
+        g(f"service-{sid}.html", K[f"sv.{sid}.t"], K[f"need.{sid}"], KW[sid])
+    g("services.html", K["nav.services"], ("All five services on one page.", "Alle fünf Leistungen auf einer Seite."), ("services offer what do you do help overview", "leistungen angebot was machen sie hilfe überblick"), True)
+    g("work.html", K["nav.work"], K["wk.lead"], ("work projects portfolio examples references cases clients", "arbeiten projekte portfolio beispiele referenzen kunden"), True)
+    for w in WORK:
+        g(f"case-{w['slug']}.html", (w["name"], w["name"]), w["type"], (w["name"] + " project case example", w["name"] + " projekt beispiel referenz"))
+    g("process.html", K["nav.process"], (K["how.2.p"][0], K["how.2.p"][1]), ("process how steps start timeline phases discover design build run", "ablauf prozess wie schritte start phasen zusammenarbeit"), True)
+    g("solutions.html", K["nav.solutions"], ("Four automations, step by step.", "Vier Automatisierungen, Schritt für Schritt."), ("automation examples solutions lead nurturing campaign creative reporting", "automatisierung beispiele lösungen leads kampagne kreation reporting"))
+    g("about.html", K["nav.about"], ("Who is behind addmagic.", "Wer hinter addmagic steht."), ("about company who team founder julian bensheim", "über uns unternehmen wer team gründer julian bensheim firma"))
+    g("insights.html", K["nav.insights"], ("Notes on AI and marketing.", "Notizen zu KI und Marketing."), ("insights blog articles notes read", "einblicke blog artikel notizen lesen"))
+    g("contact.html", K["nav.contact"], K["g.ask.p"], ("contact email mail write call talk meeting price prices cost quote offer budget project start hire", "kontakt email mail schreiben anrufen gespräch termin preis preise kosten angebot budget projekt starten beauftragen"), True)
+    g("legal.html", ("Imprint and privacy", "Impressum und Datenschutz"), ("Legal information.", "Rechtliche Angaben."), ("imprint legal privacy data protection cookies", "impressum rechtliches datenschutz cookies dsgvo"))
+    js = "/* generated by tools/build.py: do not edit by hand */\nwindow.AM_GUIDE=" + json.dumps(G, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.AM_T=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.AM_HTML=" + json.dumps(HTML_KEYS) + ";\n"
     (ROOT / "i18n.js").write_text(js, encoding="utf-8")
 
 

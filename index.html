@@ -18,16 +18,14 @@
 <link rel="preload" href="assets/fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=16">
-<link rel="stylesheet" href="fx.css?v=16">
-<link rel="stylesheet" href="home.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="fx.css?v=17">
+<link rel="stylesheet" href="calm.css?v=17">
 <script>
-(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;
-var p=sessionStorage.getItem('am-portal');if(p){p=JSON.parse(p);d.style.setProperty('--px',p.x+'px');d.style.setProperty('--py',p.y+'px');d.classList.add('arriving')}
-if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
+(function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l}catch(e){}})();
 </script>
 </head>
-<body class="home">
+<body class="home calm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
@@ -44,21 +42,19 @@ if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
 </svg>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="addmagic home">
-      <img class="brand-mark" src="assets/rabbit.png" alt="" width="38" height="41">
       <span class="brand-word"><span>add</span><span class="grad">magic</span></span>
     </a>
-    <nav class="links" aria-label="Main"><a href="services.html" data-i18n="nav.services">Services</a><a href="work.html" data-i18n="nav.work">Work</a><a href="about.html" data-i18n="nav.about">About</a><a href="insights.html" data-i18n="nav.insights">Insights</a><a href="contact.html" data-i18n="nav.contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="services.html" data-i18n="nav.services">Services</a><a href="work.html" data-i18n="nav.work">Work</a><a href="process.html" data-i18n="nav.process">How it works</a><a href="about.html" data-i18n="nav.about">About</a></nav>
     <div class="controls">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="de" aria-pressed="false">DE</button>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
-      <a class="btn btn-nav" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-nav" href="contact.html"><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-btn-label" data-i18n="nav.menu">Menu</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -70,7 +66,6 @@ if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
   <div class="menu-inner">
     <nav aria-label="All pages"><ul class="menu-links"><li><a href="index.html" aria-current=page><span data-i18n="nav.home">Home</span></a></li><li><a href="services.html"><span data-i18n="nav.services">Services</span></a></li><li><a href="work.html"><span data-i18n="nav.work">Work</span></a></li><li><a href="process.html"><span data-i18n="nav.process">How it works</span></a></li><li><a href="about.html"><span data-i18n="nav.about">About</span></a></li><li><a href="insights.html"><span data-i18n="nav.insights">Insights</span></a></li><li><a href="contact.html"><span data-i18n="nav.contact">Contact</span></a></li></ul></nav>
     <div class="menu-side">
-      <div class="menu-rabbit" aria-hidden="true"><span class="orbit"></span><img src="assets/rabbit.png" alt="" width="895" height="967"></div>
       <p class="menu-note" data-i18n="menu.note">Creative technology and AI marketing. Bensheim, Germany.</p>
       <a class="menu-mail" href="mailto:hello@addmagic.de">hello@addmagic.de</a>
     </div>
@@ -78,84 +73,38 @@ if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
 </div>
 
 <main id="main">
-<section class="story" id="story" aria-labelledby="hero-title">
-  <div class="story-stage">
-    <canvas class="story-gl" id="rabbitGL" aria-hidden="true"></canvas>
-    <img class="story-fallback" src="assets/rabbit.png" alt="The addmagic rabbit rising out of its orbital ring" width="895" height="967">
-    <div class="story-copy beat b0 on">
-      <h1 id="hero-title" class="kinetic" data-split="chars"><span class="line" data-i18n="hero.l1">Less manual.</span><span class="line grad" data-i18n="hero.l2">More magic.</span></h1>
-      <p class="lead" data-i18n="hero.lead">addmagic is a creative technology and AI marketing agency. We build the automations, websites, campaigns and brands that take repetitive work off your team.</p>
+<section class="calm-hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div>
+      <h1 id="hero-title"><span data-i18n="hero.l1">Less manual.</span><span data-i18n="hero.l2">More magic.</span></h1>
+      <p class="lead" data-i18n="home.lead">We set up AI, websites and marketing so your team has less to do by hand. Tell us what you need and we take it from there.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="hero.cta1">Start a project</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="work.html" data-magnetic><span data-i18n="hero.cta2">See the work</span></a>
+        <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="hero.cta1">Start a project</span></a>
+        <a class="btn btn-ghost btn-lg" href="work.html"><span data-i18n="hero.cta2">See the work</span></a>
       </div>
     </div>
-    <div class="story-copy beat b1"><p class="beat-word" data-i18n="s1.t">Ideas</p><p class="beat-text" data-i18n="s1.p">Every project starts with what your marketing should achieve. The tool comes second.</p></div>
-    <div class="story-copy beat b2"><p class="beat-word" data-i18n="s2.t">Intelligence</p><p class="beat-text" data-i18n="s2.p">AI and automation take over the repetitive part, inside the tools you already use.</p></div>
-    <div class="story-copy beat b3"><p class="beat-word" data-i18n="s3.t">Impact</p><p class="beat-text" data-i18n="s3.p">A person decides where it matters. You always see what ran, and why.</p></div>
-    <ul class="story-nodes" aria-hidden="true"><li><span data-i18n="sv.ai.t">AI Integration & Automation</span></li><li><span data-i18n="sv.web.t">Web Design & Development</span></li><li><span data-i18n="sv.seo.t">SEO & Organic Growth</span></li><li><span data-i18n="sv.mkt.t">Digital Marketing & Social Media</span></li><li><span data-i18n="sv.brand.t">Branding & Creative Strategy</span></li></ul>
-    <ol class="story-dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
-    <p class="story-hint" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></p>
+    <nav class="need" aria-labelledby="need-title">
+      <h2 id="need-title" data-i18n="need.h">What do you need?</h2>
+      <ul><li><a href="service-ai.html"><span data-i18n="need.ai">Less repetitive work</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="service-web.html"><span data-i18n="need.web">A new website</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="service-seo.html"><span data-i18n="need.seo">To be found on Google</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="service-mkt.html"><span data-i18n="need.mkt">Marketing that keeps running</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="service-brand.html"><span data-i18n="need.brand">A brand that fits</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><button type="button" class="need-unsure" data-guide-open><span data-i18n="need.unsure">Not sure yet? Ask the rabbit</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></li>
+      </ul>
+    </nav>
   </div>
 </section>
 
-<section class="section co" id="services" aria-labelledby="co-title">
-  <div class="container co-grid">
-    <div class="co-head">
-      <h2 id="co-title" class="kinetic" data-split="words" data-i18n="co.h">Five disciplines, one orbit.</h2>
-      <p class="lead" data-i18n="co.lead">Select a discipline to see what it covers.</p>
-    </div>
-    <div class="co-stage" data-cursor="orbit">
-      <canvas class="co-gl" id="liquidGL" aria-hidden="true"></canvas>
-      <svg class="co-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="co-nodes" role="tablist" aria-label="Services"><button class="co-node" type="button" role="tab" id="co-tab-ai" aria-controls="co-panel" aria-selected="true" data-service="ai" data-i="0" style="--c:#32B7FF"><i aria-hidden="true"></i><span data-i18n="sv.ai.t">AI Integration & Automation</span></button><button class="co-node" type="button" role="tab" id="co-tab-web" aria-controls="co-panel" aria-selected="false" data-service="web" data-i="1" style="--c:#307BFF"><i aria-hidden="true"></i><span data-i18n="sv.web.t">Web Design & Development</span></button><button class="co-node" type="button" role="tab" id="co-tab-seo" aria-controls="co-panel" aria-selected="false" data-service="seo" data-i="2" style="--c:#934BFF"><i aria-hidden="true"></i><span data-i18n="sv.seo.t">SEO & Organic Growth</span></button><button class="co-node" type="button" role="tab" id="co-tab-mkt" aria-controls="co-panel" aria-selected="false" data-service="mkt" data-i="3" style="--c:#C24DFF"><i aria-hidden="true"></i><span data-i18n="sv.mkt.t">Digital Marketing & Social Media</span></button><button class="co-node" type="button" role="tab" id="co-tab-brand" aria-controls="co-panel" aria-selected="false" data-service="brand" data-i="4" style="--c:#EC4CFF"><i aria-hidden="true"></i><span data-i18n="sv.brand.t">Branding & Creative Strategy</span></button></div>
-    </div>
-    <div class="co-panel" id="co-panel" role="tabpanel" aria-live="polite">
-      <div class="co-detail" data-service="ai"><h3 data-i18n="sv.ai.t">AI Integration & Automation</h3><p data-i18n="sv.ai.p">Workflows that run inside the tools you already use: lead routing, follow-ups, reporting, content operations. A person approves where it matters.</p><p class="co-inc" data-i18n="co.includes">Typically includes</p><ul class="ticks" data-i18n-list="sv.ai.l"><li>Process map</li><li>Built and tested automations</li><li>Human review steps</li><li>Run log and handover</li></ul></div><div class="co-detail" data-service="web" hidden><h3 data-i18n="sv.web.t">Web Design & Development</h3><p data-i18n="sv.web.p">Fast, hand-built websites and interactive product experiences, from a single page to a 3D configurator.</p><p class="co-inc" data-i18n="co.includes">Typically includes</p><ul class="ticks" data-i18n-list="sv.web.l"><li>Design and build</li><li>Content management setup</li><li>3D and interactive modules</li><li>Hosting and handover</li></ul></div><div class="co-detail" data-service="seo" hidden><h3 data-i18n="sv.seo.t">SEO & Organic Growth</h3><p data-i18n="sv.seo.p">The technical and content groundwork that lets the right people find you: structure, speed and search intent.</p><p class="co-inc" data-i18n="co.includes">Typically includes</p><ul class="ticks" data-i18n-list="sv.seo.l"><li>Technical audit</li><li>Keyword and intent map</li><li>On-page structure</li><li>Tracking setup</li></ul></div><div class="co-detail" data-service="mkt" hidden><h3 data-i18n="sv.mkt.t">Digital Marketing & Social Media</h3><p data-i18n="sv.mkt.p">Campaigns and social content, planned, produced and scheduled as one system instead of one post at a time.</p><p class="co-inc" data-i18n="co.includes">Typically includes</p><ul class="ticks" data-i18n-list="sv.mkt.l"><li>Channel plan</li><li>Content production</li><li>Scheduling workflows</li><li>Reporting</li></ul></div><div class="co-detail" data-service="brand" hidden><h3 data-i18n="sv.brand.t">Branding & Creative Strategy</h3><p data-i18n="sv.brand.p">Identity systems that hold up on a screen: logo, colour, type, voice and motion.</p><p class="co-inc" data-i18n="co.includes">Typically includes</p><ul class="ticks" data-i18n-list="sv.brand.l"><li>Brand strategy</li><li>Logo and visual system</li><li>Voice and messaging</li><li>Brand guide</li></ul></div>
-      <a class="more" href="services.html"><span data-i18n="co.more">All services</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="section ch" id="workflow" aria-labelledby="ch-title">
+<section class="calm-sec" aria-labelledby="how-title">
   <div class="container">
-    <div class="ch-head">
-      <h2 id="ch-title" class="kinetic" data-split="words"><span data-i18n="ch.h1">Four systems.</span> <span class="grad" data-i18n="ch.h2">One connected loop.</span></h2>
-      <p class="lead" data-i18n="ch.lead">Pick a system. Then drag a piece, or press the button, and watch scattered work become one loop: your tools on the left, the outcomes on the right, addmagic in the middle.</p>
-    </div>
-    <div class="ch-tabs" role="tablist" aria-label="Systems"><button class="ch-tab" type="button" role="tab" aria-selected="true" data-scn="leads"><span data-i18n="scn.leads.name">Lead nurturing</span></button><button class="ch-tab" type="button" role="tab" aria-selected="false" data-scn="campaigns"><span data-i18n="scn.campaigns.name">Campaign workflows</span></button><button class="ch-tab" type="button" role="tab" aria-selected="false" data-scn="creative"><span data-i18n="scn.creative.name">Creative operations</span></button><button class="ch-tab" type="button" role="tab" aria-selected="false" data-scn="reporting"><span data-i18n="scn.reporting.name">Reporting intelligence</span></button></div>
-    <div class="ch-stage dark" id="chaos" data-state="chaos">
-      <span class="chip ch-tag" data-i18n="ch.tag">Illustration</span>
-      <svg class="ch-wires" aria-hidden="true"></svg>
-      <span class="ch-col ch-col-in" data-i18n="ch.in">Your tools</span><span class="ch-col ch-col-out" data-i18n="ch.out">What you get</span>
-      <div class="ch-core" aria-hidden="true"><img src="assets/rabbit.png" alt="" width="895" height="967"><span data-i18n="ch.core">Automation</span><b class="ch-review"><svg class="icon"><use href="#i-user"/></svg><span data-i18n="ch.review">Human review</span></b></div>
-      <div class="ch-card" data-n="0" data-role="in" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg><span class="ch-card-a">Website form</span></div><div class="ch-card" data-n="1" data-role="in" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="ch-card-a">Ad leads</span></div><div class="ch-card" data-n="2" data-role="in" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-crm"/></svg><span class="ch-card-a">LinkedIn</span></div><div class="ch-card" data-n="3" data-role="out" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span class="ch-card-a">CRM, enriched</span></div><div class="ch-card" data-n="4" data-role="out" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="ch-card-a">Follow-up sequence</span></div><div class="ch-card" data-n="5" data-role="out" data-cursor="drag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="ch-card-a">Sales alert</span></div>
-      <span class="ch-note" data-n="0" data-i18n="ch.n1">copy and paste</span><span class="ch-note" data-n="1" data-i18n="ch.n2">who replies?</span><span class="ch-note" data-n="2" data-i18n="ch.n3">entered twice</span><span class="ch-note" data-n="3" data-i18n="ch.n4">forgotten</span>
-    </div>
-    <div class="ch-foot">
-      <p class="ch-caption" aria-live="polite"><span class="ch-cap-a" data-i18n="ch.before">Six places, no connection. Someone carries everything across by hand.</span><span class="ch-cap-b"><strong id="chClaim">Every lead gets the right next message.</strong> <span id="chDesc">New contacts are enriched, scored and routed automatically. Follow-ups go out on time, in your voice, and your sales team sees why.</span></span></p>
-      <button class="btn btn-primary" id="chaosBtn" type="button" data-magnetic><span class="ch-go" data-i18n="ch.go">Connect the loop</span><span class="ch-reset" data-i18n="ch.reset">Scatter again</span></button>
-    </div>
-    <a class="more" href="solutions.html"><span data-i18n="ch.more">Read the four flows step by step</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+    <h2 id="how-title" data-i18n="how.h">How it works</h2>
+    <ol class="calm-steps"><li><h3 data-i18n="how.1.t">You tell us</h3><p data-i18n="how.1.p">What takes too long, what gets forgotten, what you would rather not do by hand.</p></li><li><h3 data-i18n="how.2.t">We suggest a first step</h3><p data-i18n="how.2.p">One thing to fix first, explained in plain language, before anything is built.</p></li><li><h3 data-i18n="how.3.t">We build it and stay</h3><p data-i18n="how.3.p">We set it up, test it with you and stay until it runs in your daily work.</p></li></ol>
+    <a class="more" href="process.html"><span data-i18n="how.more">The process in detail</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
   </div>
 </section>
 
-<section class="statement" aria-hidden="true">
-  <p class="statement-row" data-drift="-1"><span>Less manual.</span><span class="grad">More magic.</span><span>Less manual.</span><span class="grad">More magic.</span></p>
-</section>
-
-<section class="section wk" id="work" aria-labelledby="wk-title">
-  <div class="container wk-head">
-    <div>
-      <h2 id="wk-title" class="kinetic" data-split="words" data-i18n="wk.h">Selected work</h2>
-      <p class="lead" data-i18n="wk.lead">Websites, product experiences and interactive tools, designed and built by us.</p>
-    </div>
-    <div class="wk-ctrl">
-      <button class="round" type="button" id="wkPrev" aria-label="Previous project" data-i18n-aria="wk.prev"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <button class="round" type="button" id="wkNext" aria-label="Next project" data-i18n-aria="wk.next"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-    </div>
-  </div>
-  <ul class="wk-rail" id="wkRail" data-cursor="drag" tabindex="0" aria-label="Projects"><li><a class="work-card" href="case-dtt.html" data-cursor="view" data-slug="dtt" data-scroll="assets/work/dtt-scroll.webp">
+<section class="calm-sec" aria-labelledby="wk-title">
+  <div class="container">
+    <h2 id="wk-title" data-i18n="wk.h">Selected work</h2>
+    <p class="lead" data-i18n="wk.lead">Websites, product experiences and interactive tools, designed and built by us.</p>
+    <ul class="calm-work"><li><a class="work-card" href="case-dtt.html" data-cursor="view" data-slug="dtt" data-scroll="assets/work/dtt-scroll.webp">
       <span class="work-frame" style="view-transition-name:w-dtt">
         <img class="work-cover" src="assets/work/dtt-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
         <img class="work-scroll" src="assets/work/dtt-scroll.webp" alt="" loading="lazy" decoding="async">
@@ -185,47 +134,27 @@ if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
         <span class="work-type" data-i18n="w.tc-biblis.type">Club website</span>
         <span class="work-year">2026</span>
       </span>
-    </a></li><li><a class="work-card" href="case-zum-netzroller.html" data-cursor="view" data-slug="zum-netzroller" data-scroll="assets/work/zum-netzroller-scroll.webp">
-      <span class="work-frame" style="view-transition-name:w-zum-netzroller">
-        <img class="work-cover" src="assets/work/zum-netzroller-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
-        <img class="work-scroll" src="assets/work/zum-netzroller-scroll.webp" alt="" loading="lazy" decoding="async">
-      </span>
-      <span class="work-meta">
-        <span class="work-name">Zum Netzroller</span>
-        <span class="work-type" data-i18n="w.zum-netzroller.type">Restaurant website</span>
-        <span class="work-year">2026</span>
-      </span>
-    </a></li><li><a class="work-card" href="case-get-a-grip.html" data-cursor="view" data-slug="get-a-grip">
-      <span class="work-frame" style="view-transition-name:w-get-a-grip">
-        <img class="work-cover" src="assets/work/get-a-grip-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
-        
-      </span>
-      <span class="work-meta">
-        <span class="work-name">Get a Grip</span>
-        <span class="work-type" data-i18n="w.get-a-grip.type">Marketing site with interactive wall</span>
-        <span class="work-year">2026</span>
-      </span>
     </a></li></ul>
-  <div class="container"><a class="more" href="work.html"><span data-i18n="wk.all">All projects</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <a class="more" href="work.html"><span data-i18n="wk.all">All projects</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </div>
 </section>
 
-<section class="section cl dark" aria-labelledby="cl-title">
-  <div class="cl-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="container cl-inner">
-    <h2 id="cl-title" class="kinetic" data-split="words" data-i18n="cl.h">Tell us what should run by itself.</h2>
+<section class="calm-close dark" aria-labelledby="cl-title">
+  <div class="container">
+    <h2 id="cl-title" data-i18n="cl.h">Tell us what should run by itself.</h2>
     <p class="lead" data-i18n="cl.p">A short message is enough. You get a reply from a person.</p>
-    <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="nav.cta">Let's talk</span></a>
     <a class="cl-mail" href="mailto:hello@addmagic.de">hello@addmagic.de</a>
   </div>
 </section>
 </main>
 <footer class="footer fx-footer dark">
+  <div class="foot-peek"><button type="button" data-guide-open aria-label="Open the site guide" data-i18n-aria="g.peek"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" loading="lazy" decoding="async"></button></div>
   <div class="container">
     <div class="foot-top">
       <p class="foot-line" data-i18n="ft.line">Less manual. More magic.</p>
-      <a class="btn btn-primary btn-lg" href="contact.html" data-magnetic><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary btn-lg" href="contact.html"><span data-i18n="nav.cta">Let's talk</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <p class="foot-word" aria-hidden="true"><span style="--i:0">a</span><span style="--i:1">d</span><span style="--i:2">d</span><span style="--i:3">m</span><span style="--i:4">a</span><span style="--i:5">g</span><span style="--i:6">i</span><span style="--i:7">c</span></p>
     <div class="foot-bottom">
       <nav class="footer-links" aria-label="Footer"><a href="services.html" data-i18n="nav.services">Services</a><a href="work.html" data-i18n="nav.work">Work</a><a href="process.html" data-i18n="nav.process">How it works</a><a href="about.html" data-i18n="nav.about">About</a><a href="insights.html" data-i18n="nav.insights">Insights</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="legal.html#impressum" data-i18n="ft.imprint">Imprint</a><a href="legal.html#datenschutz" data-i18n="ft.privacy">Privacy</a></nav>
       <p class="footer-note">© 2026 AddMagic UG (haftungsbeschränkt) · Bensheim</p>
@@ -233,14 +162,27 @@ if(!sessionStorage.getItem('am-seen'))d.classList.add('first')}catch(e){}})();
     </div>
   </div>
 </footer>
-<div class="portal" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i class="cursor-ring"></i><b class="cursor-label"></b></div>
-<div class="loader dark" aria-hidden="true"><div class="loader-ring"><img src="assets/rabbit.png" alt="" width="895" height="967"></div></div>
+<button class="guide-tab" id="guideTab" type="button" aria-expanded="false" aria-controls="guide">
+  <span class="guide-tab-rabbit" aria-hidden="true"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" decoding="async"></span>
+  <span class="guide-tab-label" data-i18n="g.tab">Need a hand?</span>
+</button>
+<aside class="guide" id="guide" role="dialog" aria-labelledby="guideTitle" aria-hidden="true" inert>
+  <button class="guide-close" type="button" aria-label="Close the guide" data-i18n-aria="g.close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <div class="guide-head">
+    <div class="guide-face" aria-hidden="true"><img src="assets/guide-rabbit.webp" alt="" width="392" height="720" loading="lazy" decoding="async"></div>
+    <p class="guide-bubble"><b id="guideTitle" data-i18n="g.title">Hi, I'm the addmagic rabbit.</b><span class="guide-say" aria-live="polite">Tell me what you are looking for and I will take you there.</span></p>
+  </div>
+  <form autocomplete="off">
+    <label for="guideInput" data-i18n="g.label">What are you looking for?</label>
+    <input class="guide-input" id="guideInput" type="search" placeholder="For example: website, automation, contact" data-i18n-ph="g.ph">
+  </form>
+  <ul class="guide-results"></ul>
+  <p class="guide-note" data-i18n="g.note">The rabbit searches this website. It is not a chatbot and sends nothing anywhere.</p>
+</aside>
 
-<script src="i18n.js?v=16" defer></script>
-<script src="app.js?v=16" defer></script>
-<script src="fx.js?v=16" defer></script>
-<script src="home.js?v=16" defer></script>
-<script type="module" src="rabbit3d.min.js?v=16"></script>
+<script src="i18n.js?v=17" defer></script>
+<script src="app.js?v=17" defer></script>
+<script src="fx.js?v=17" defer></script>
+<script src="guide.js?v=17" defer></script>
 </body>
 </html>

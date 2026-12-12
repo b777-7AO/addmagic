@@ -1,5 +1,5 @@
-/* addmagic · experience layer: loader, orbital portal transitions, menu overlay,
-   cursor, magnetic buttons, kinetic type, accordions, work previews, contact form.
+/* addmagic · site behaviour: menu, header state, accordions, contact form.
+   (12.12.2026: loader, page portals, follower cursor, magnetic buttons and kinetic type removed.)
    Everything here is an enhancement: without this file every page still reads and links. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -11,51 +11,13 @@
   const lite = reduce || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData);
   window.AMFX = { reduce, fine, lite };
 
-  /* ---------- loader + ready ---------- */
-  let ready = false;
-  const whenReady = [];
-  const onReady = fn => (ready ? fn() : whenReady.push(fn));
+  /* ---------- ready (no loader, no page portals: pages simply open) ---------- */
+  const onReady = fn => fn();
   window.AMFX.onReady = onReady;
-  const setReady = () => { if (ready) return; ready = true; root.classList.add('ready'); whenReady.forEach(f => f()); };
-  const loader = $('.loader');
-  if (root.classList.contains('first') && loader && !reduce) {
-    const t0 = performance.now();
-    const done = () => {
-      const wait = Math.max(0, 750 - (performance.now() - t0));
-      setTimeout(() => { loader.classList.add('out'); try { sessionStorage.setItem('am-seen', '1'); } catch (e) {} setReady(); }, wait);
-    };
-    if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
-    setTimeout(done, 2200); // never hold the page for a slow asset
-  } else {
-    root.classList.remove('first');
-    try { sessionStorage.setItem('am-seen', '1'); } catch (e) {}
-    setReady();
-  }
-
-  /* ---------- orbital portal between pages ---------- */
-  const nativeVT = 'onpagereveal' in window && !reduce; // cross-document view transitions
-  if (nativeVT) root.classList.add('vt');
-  if (root.classList.contains('arriving')) {
-    try { sessionStorage.removeItem('am-portal'); } catch (e) {}
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('arrived')));
-    setTimeout(() => root.classList.remove('arriving', 'arrived'), 900);
-  }
-  addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving', 'arriving', 'arrived', 'menu-open'); });
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target === '_blank' || a.hasAttribute('download')) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
-    if (url.pathname === location.pathname) return; // same page (hash links scroll normally)
-    const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
-    try { sessionStorage.setItem('am-portal', JSON.stringify({ x: Math.round(x), y: Math.round(y) })); } catch (err) {}
-    if (nativeVT || reduce) return; // the browser (or nothing) handles the visual
-    e.preventDefault();
-    root.style.setProperty('--px', x + 'px'); root.style.setProperty('--py', y + 'px');
-    root.classList.add('leaving');
-    setTimeout(() => { location.href = a.href; }, lite ? 260 : 480);
-  });
+  root.classList.remove('first', 'arriving', 'arrived');
+  root.classList.add('ready');
+  try { sessionStorage.removeItem('am-portal'); } catch (e) {}
+  addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('menu-open'); });
 
   /* ---------- menu overlay ---------- */
   const menu = $('#menu'), menuBtn = $('#menuBtn');
@@ -104,88 +66,7 @@
   onScroll();
   window.AMFX.sync = onScroll;
 
-  /* ---------- cursor: a ring that follows; the native cursor is never hidden ---------- */
-  if (fine && !reduce) {
-    const cur = $('.cursor'), lab = $('.cursor-label');
-    if (cur) {
-      root.classList.add('has-cursor');
-      let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, shown = false;
-      const word = k => (window.AM_DICT && window.AM_DICT['cursor.' + k]) || '';
-      const state = el => {
-        if (!el || !el.closest) return '';
-        if (el.closest('input,textarea,select,[contenteditable],.case-shot-win')) return 'hidden';
-        const c = el.closest('[data-cursor]');
-        if (c) return c.dataset.cursor;
-        if (el.closest('[data-magnetic]')) return 'magnet';
-        if (el.closest('a,button,summary,label')) return 'link';
-        return '';
-      };
-      addEventListener('pointermove', e => {
-        if (e.pointerType && e.pointerType !== 'mouse') return;
-        tx = e.clientX; ty = e.clientY;
-        if (!shown) { shown = true; x = tx; y = ty; }
-        const s = state(e.target);
-        if (cur.dataset.state !== s) { cur.dataset.state = s; lab.textContent = word(s); }
-      }, { passive: true });
-      addEventListener('pointerdown', () => cur.classList.add('down'));
-      addEventListener('pointerup', () => cur.classList.remove('down'));
-      document.addEventListener('mouseleave', () => { cur.dataset.state = 'hidden'; });
-      const loop = () => {
-        x += (tx - x) * .2; y += (ty - y) * .2;
-        cur.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-        requestAnimationFrame(loop);
-      };
-      loop();
-    }
-
-    /* magnetic buttons */
-    $$('[data-magnetic]').forEach(el => {
-      let raf = 0;
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => { el.style.transform = `translate(${(dx * 14).toFixed(1)}px,${(dy * 10).toFixed(1)}px)`; });
-      });
-      el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); el.style.transform = ''; });
-    });
-  }
-
-  /* ---------- kinetic type: masked words or drifting characters ---------- */
-  const split = el => {
-    const mode = el.dataset.split || 'words';
-    let n = 0;
-    const walk = node => {
-      Array.from(node.childNodes).forEach(ch => {
-        if (ch.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach(tok => {
-            if (!tok) return;
-            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span'); w.className = 'w';
-            if (mode === 'chars') {
-              w.style.overflow = 'visible';
-              Array.from(tok).forEach(c => { const s = document.createElement('span'); s.className = 'c'; s.textContent = c; s.style.setProperty('--d', n++ * 26); w.appendChild(s); });
-            } else {
-              const i = document.createElement('i'); i.textContent = tok; i.style.setProperty('--d', n++ * 60); w.appendChild(i);
-            }
-            frag.appendChild(w);
-          });
-          node.replaceChild(frag, ch);
-        } else if (ch.nodeType === 1 && !ch.classList.contains('w')) walk(ch);
-      });
-    };
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    walk(el);
-  };
-  const kin = $$('.kinetic');
-  const splitAll = () => kin.forEach(el => { if (!$('.w', el) || el.dataset.dirty) { delete el.dataset.dirty; split(el); } });
-  if (!reduce) {
-    splitAll();
-    document.addEventListener('am:lang', () => { kin.forEach(el => { if (!$('.w', el)) split(el); else if (el.querySelector('[data-i18n]:not(:has(.w))')) split(el); }); });
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { onReady(() => e.target.classList.add('in')); io.unobserve(e.target); } }), { threshold: .3 });
-    kin.forEach(el => io.observe(el));
-  } else kin.forEach(el => el.classList.add('in'));
+  document.querySelectorAll('.kinetic').forEach(el => el.classList.add('in'));
 
   /* ---------- footer + generic reveals ---------- */
   const foot = $('.fx-footer');
@@ -206,26 +87,6 @@
   /* ---------- work cards: the hover preview scrolls the live page ---------- */
   const frames = () => $$('.work-frame').forEach(f => f.parentElement.style.setProperty('--fh', f.clientHeight + 'px'));
   frames(); addEventListener('resize', frames);
-
-  /* work index: preview follows the pointer */
-  const list = $('#wlist'), prev = $('.wpreview');
-  if (list && prev && fine) {
-    const img = $('img', prev);
-    let px = 0, py = 0, tx = 0, ty = 0, on = false, raf = 0;
-    const tick = () => { px += (tx - px) * .14; py += (ty - py) * .14; prev.style.left = px + 'px'; prev.style.top = py + 'px'; raf = on || Math.abs(tx - px) > .5 ? requestAnimationFrame(tick) : 0; };
-    $$('.wrow', list).forEach(row => {
-      row.addEventListener('pointerenter', e => {
-        img.src = row.dataset.preview;
-        prev.classList.remove('on'); void prev.offsetWidth; // restart the scroll
-        prev.style.setProperty('--ph', prev.clientHeight + 'px');
-        prev.classList.add('on'); on = true;
-        if (!px) { px = e.clientX; py = e.clientY; }
-        if (!raf) raf = requestAnimationFrame(tick);
-      });
-      row.addEventListener('pointerleave', () => { prev.classList.remove('on'); on = false; });
-    });
-    list.addEventListener('pointermove', e => { tx = e.clientX + Math.min(260, innerWidth - e.clientX - 280); ty = e.clientY; }, { passive: true });
-  }
 
   /* ---------- contact form: composes an email, sends nothing itself ---------- */
   const form = $('#cform');

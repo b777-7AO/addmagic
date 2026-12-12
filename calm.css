@@ -1,0 +1,109 @@
+/* addmagic · calm layer (12.12.2026)
+   Julian: the site was "a lot". This layer switches the show off (progress bar, portals, big footer word),
+   carries the new short home page, and adds the rabbit guide. Loaded after styles.css and fx.css on every page. */
+
+@view-transition { navigation: none; }
+.progress, .portal, .cursor, .loader, .foot-word { display: none !important; }
+.brand-mark { display: none; }
+.brand-word { font-size: 1.45rem; }
+.kinetic .w > i, .kinetic .c { transform: none !important; opacity: 1 !important; filter: none !important; }
+.btn, .btn:hover { transform: none; }
+
+/* ---------- home ---------- */
+.calm-hero { padding: calc(var(--nav-h) + clamp(48px, 9vh, 110px)) 0 clamp(56px, 9vh, 110px); }
+.calm-hero .container { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+.calm-hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.045em; }
+.calm-hero h1 span { display: block; }
+.calm-hero .lead { margin-top: 26px; max-width: 46ch; color: var(--muted); }
+.calm-hero .hero-cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.need { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-lg); padding: 10px 10px 12px; box-shadow: var(--shadow); }
+.need h2 { font-size: 1.15rem; letter-spacing: -.02em; padding: 16px 18px 10px; font-weight: 600; }
+.need ul { list-style: none; margin: 0; padding: 0; }
+.need li + li { border-top: 1px solid var(--stroke); }
+.need a, .need button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 18px; min-height: 58px; border-radius: var(--r-md); font-family: var(--display); font-size: 1.22rem; font-weight: 500; letter-spacing: -.02em; text-align: left; color: var(--text); transition: background .2s, color .2s; }
+.need a:hover, .need button:hover, .need a:focus-visible, .need button:focus-visible { background: var(--raised-2); color: var(--violet-text); }
+.need .icon { font-size: 1.1rem; color: var(--muted-2); transition: transform .25s var(--ease), color .2s; }
+.need a:hover .icon, .need button:hover .icon { transform: translateX(4px); color: var(--violet-text); }
+.need .need-unsure { color: var(--muted); font-size: 1.05rem; }
+
+.calm-sec { padding: clamp(48px, 7vh, 88px) 0; }
+.calm-sec h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+.calm-sec .lead { margin-top: 14px; }
+.calm-steps { list-style: none; counter-reset: step; margin: clamp(32px, 5vh, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.calm-steps li { counter-increment: step; border-top: 2px solid var(--text); padding-top: 18px; }
+.calm-steps li::before { content: counter(step); display: block; font-family: var(--display); font-size: 2.6rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; margin-bottom: 14px; }
+.calm-steps h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.calm-steps p { color: var(--muted); }
+
+.calm-work { margin-top: clamp(28px, 4vh, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); list-style: none; padding: 0; }
+.calm-work .work-card { display: block; }
+.calm-work .work-scroll { display: none; }
+.calm-work .work-frame { transition: border-color .25s; }
+.calm-work .work-card:hover .work-frame { border-color: var(--stroke-2); }
+
+.calm-close { padding: clamp(72px, 12vh, 140px) 0; text-align: left; background: var(--bg); color: var(--text); }
+.calm-close h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 18ch; }
+.calm-close .lead { margin: 18px 0 30px; }
+.calm-close .cl-mail { display: inline-block; margin-left: 22px; border-bottom: 1px solid var(--stroke-2); padding-bottom: 2px; }
+
+@media (max-width: 900px) {
+  .calm-hero .container { grid-template-columns: 1fr; }
+  .calm-steps, .calm-work { grid-template-columns: 1fr; }
+  .calm-close .cl-mail { display: block; margin: 22px 0 0; width: fit-content; }
+}
+
+/* ---------- header: four links are enough on a wide screen; the menu button is for phones ---------- */
+@media (min-width: 901px) { .menu-btn { display: none; } }
+
+/* ---------- menu: the note sits alone now ---------- */
+.menu-rabbit { display: none; }
+
+/* ---------- footer: the rabbit looks over the edge at the end of the page ---------- */
+.footer { position: relative; }
+.foot-peek { position: absolute; right: clamp(20px, 7vw, 120px); bottom: 100%; width: 92px; height: 70px; overflow: hidden; pointer-events: none; }
+.foot-peek button { display: block; width: 92px; pointer-events: auto; transform: translateY(74px); transition: transform .7s var(--ease); cursor: pointer; }
+.foot-peek.up button { transform: translateY(6px); }
+.foot-peek button:hover, .foot-peek button:focus-visible { transform: translateY(-4px); }
+.foot-peek img { width: 92px; height: auto; }
+
+/* ---------- the rabbit guide ---------- */
+.guide-tab { position: fixed; right: 18px; bottom: 18px; z-index: 130; display: flex; align-items: flex-end; gap: 0; padding: 0; }
+.guide-tab-label { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px 0 20px; border-radius: var(--pill); background: #0D0E19; color: #fff; border: 1px solid rgba(255, 255, 255, .2); font-weight: 600; font-size: .95rem; box-shadow: 0 10px 30px -10px rgba(13, 14, 25, .5); transition: background .2s; }
+.guide-tab:hover .guide-tab-label, .guide-tab:focus-visible .guide-tab-label { background: #23254a; }
+.guide-tab-rabbit { position: absolute; right: 14px; bottom: 44px; width: 58px; height: 52px; overflow: hidden; pointer-events: none; }
+.guide-tab-rabbit img { width: 58px; height: auto; transform: translateY(10px); transition: transform .45s var(--ease); }
+.guide-tab:hover .guide-tab-rabbit img, .guide-tab:focus-visible .guide-tab-rabbit img { transform: translateY(0); }
+.guide-open .guide-tab { opacity: 0; pointer-events: none; }
+.menu-open .guide-tab { display: none; }
+
+.guide { position: fixed; z-index: 150; right: 0; top: 0; bottom: 0; width: min(400px, 100vw); display: flex; flex-direction: column; background: #fff; color: #0D0E19; border-left: 1px solid rgba(13, 14, 25, .1); box-shadow: -24px 0 60px -30px rgba(40, 30, 120, .35); transform: translateX(104%); transition: transform .45s var(--ease), visibility 0s .45s; visibility: hidden; }
+.guide-open .guide { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+.guide-head { display: flex; align-items: flex-end; gap: 14px; padding: 22px 22px 0; }
+.guide-face { width: 84px; height: 96px; overflow: hidden; flex: none; align-self: flex-end; }
+.guide-face img { width: 84px; height: auto; }
+.guide-bubble { flex: 1; margin-bottom: 14px; background: #F1F1FB; border-radius: 16px 16px 16px 4px; padding: 13px 15px; font-size: .98rem; line-height: 1.45; }
+.guide-bubble b { display: block; font-family: var(--display); font-size: 1.05rem; margin-bottom: 2px; }
+.guide-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; color: #565977; }
+.guide-close:hover { background: #F1F1FB; color: #0D0E19; }
+.guide-close .icon { transform: rotate(45deg); }
+.guide form { padding: 0 22px 14px; border-top: 1px solid rgba(13, 14, 25, .1); padding-top: 18px; }
+.guide label { display: block; font-size: .86rem; font-weight: 600; margin-bottom: 8px; color: #565977; }
+.guide-input { width: 100%; font: inherit; font-size: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(13, 14, 25, .2); background: #fff; color: #0D0E19; }
+.guide-input:focus { outline: 2px solid #575CFF; outline-offset: 1px; border-color: transparent; }
+.guide-results { list-style: none; margin: 0; padding: 4px 12px 22px; overflow-y: auto; flex: 1; }
+.guide-results a { display: block; padding: 13px 12px; border-radius: 12px; }
+.guide-results a:hover, .guide-results a:focus-visible { background: #F1F1FB; }
+.guide-results b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; }
+.guide-results span { display: block; color: #565977; font-size: .92rem; line-height: 1.4; margin-top: 2px; }
+.guide-note { padding: 12px 22px 18px; font-size: .8rem; color: #6F7290; border-top: 1px solid rgba(13, 14, 25, .08); }
+
+@media (max-width: 600px) {
+  .guide { top: auto; left: 0; width: 100%; height: min(82vh, 640px); border-left: 0; border-radius: 20px 20px 0 0; transform: translateY(104%); box-shadow: 0 -24px 60px -30px rgba(40, 30, 120, .45); }
+  .guide-tab { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide, .guide-tab-rabbit img, .foot-peek button, .need .icon { transition: none; }
+}
+
+@media (min-width: 901px) { .foot-up { margin-right: 150px; } }
