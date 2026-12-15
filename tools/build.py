@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "27"  # cache-buster for css/js
+V = "28"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -436,7 +436,7 @@ def page(file, title_en, title_de, desc, body, css=(), js=(), cls="", module="")
 <meta property="og:site_name" content="addmagic">
 <meta property="og:title" content="{title_en}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://b777-7ao.github.io/addmagic/assets/og.jpg">
+<meta property="og:image" content="https://addmagic.de/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">

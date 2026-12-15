@@ -235,18 +235,19 @@
 .founder-copy h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .founder-copy h1 .grad { display: inline-block; padding-bottom: .08em; background-image: linear-gradient(100deg, #67BDFF 0%, #8A8CFF 48%, #F07CFF 100%); }
 .founder-copy .lead { margin-top: 26px; color: #C9CBE0; max-width: 56ch; }
-.founder-sig { margin-top: 38px; display: flex; align-items: center; gap: 14px; }
-.founder-sig img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255, 255, 255, .18); }
-.founder-sig > span { display: grid; gap: 1px; }
-.founder-sig b { font-family: var(--display); font-weight: 600; font-size: 1.04rem; letter-spacing: -.01em; }
-.founder-sig span span { color: #A7A9C2; font-size: .92rem; }
-.founder-copy h1, .founder-copy .lead, .founder-sig { animation: rise .9s var(--ease) both; }
+.founder-copy h1, .founder-copy .lead { animation: rise .9s var(--ease) both; }
 .founder-copy .lead { animation-delay: .15s; }
-.founder-sig { animation-delay: .28s; }
 
-.founder-story { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; padding-top: clamp(56px, 9vh, 104px); max-width: 1040px; }
-.founder-figure { margin: 6px 0 0; border-radius: 18px; overflow: hidden; background: #0A0A0A; box-shadow: 0 24px 48px -28px rgba(13, 14, 25, .45); }
-.founder-figure img { display: block; width: 100%; height: auto; }
+.founder-story { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: start; padding-top: clamp(56px, 9vh, 104px); max-width: 1080px; }
+/* a small framed print: the portrait on a white mount with his name beneath, the brand's light on its edge */
+.founder-figure { margin: 4px 0 0; position: sticky; top: calc(var(--nav-h) + 32px); padding: 10px 10px 0; border-radius: 24px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(150deg, rgba(50, 183, 255, .55), rgba(87, 92, 255, .25) 45%, rgba(232, 77, 255, .5)) border-box;
+  border: 1px solid transparent; box-shadow: 0 30px 60px -34px rgba(60, 50, 160, .5), 0 2px 6px rgba(13, 14, 25, .05); rotate: -1.2deg; transition: rotate .6s var(--ease); }
+.founder-figure:hover { rotate: 0deg; }
+.founder-figure img { display: block; width: 100%; height: auto; border-radius: 15px; }
+.founder-figure figcaption { display: grid; gap: 1px; padding: 13px 6px 15px; }
+.founder-figure figcaption b { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: -.01em; color: var(--text); }
+.founder-figure figcaption span { font-size: .88rem; color: var(--muted-2); }
 .founder-story .prose h2 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.035em; line-height: 1.05; margin-bottom: 26px; }
 .founder-story .prose p { font-size: 1.12rem; }
 .founder-story .more { margin-top: 10px; }
@@ -260,7 +261,7 @@
 @media (max-width: 760px) {
   .founder-hero.dark { border-radius: 0 0 28px 28px; }
   .founder-story { grid-template-columns: 1fr; }
-  .founder-figure { width: 150px; }
+  .founder-figure { position: static; width: 210px; rotate: -1.2deg; }
 }
 @media (max-width: 560px) { .card-facts.wide dl { grid-template-columns: 1fr; } .card-facts.wide div:nth-child(2) { border-top: 1px solid var(--stroke); } }
-@media (prefers-reduced-motion: reduce) { .founder-copy h1, .founder-copy .lead, .founder-sig { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .founder-copy h1, .founder-copy .lead { animation: none; } .founder-figure { transition: none; } }
