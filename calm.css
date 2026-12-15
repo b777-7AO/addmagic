@@ -235,9 +235,16 @@
    The words carry the page. His picture stays small: a face beside the name, one modest portrait by the story. */
 .inner.has-hero main { padding-top: 0; }
 .founder-hero.dark { position: relative; overflow: hidden; isolation: isolate; background: #07070D; color: var(--text);
-  border-radius: 0 0 44px 44px; padding: calc(var(--nav-h) + clamp(56px, 10vh, 120px)) 0 clamp(52px, 9vh, 96px); }
+  border-radius: 0 0 44px 44px; display: flex; align-items: flex-end; min-height: min(86svh, 820px);
+  padding: calc(var(--nav-h) + clamp(56px, 10vh, 120px)) 0 clamp(52px, 9vh, 96px); }
+/* his own photograph behind the words; the left side is darkened so the type stays readable */
+.founder-bg { position: absolute; inset: 0; z-index: 0; }
+.founder-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 32%; display: block; animation: founder-in 1.4s var(--ease) both; }
+.founder-bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(7, 7, 13, .94) 0%, rgba(7, 7, 13, .78) 30%, rgba(7, 7, 13, .3) 58%, rgba(7, 7, 13, .12) 100%), linear-gradient(0deg, rgba(7, 7, 13, .7) 0%, rgba(7, 7, 13, 0) 42%), linear-gradient(180deg, rgba(7, 7, 13, .6) 0%, rgba(7, 7, 13, 0) 22%); }
+@keyframes founder-in { from { opacity: 0; } }
 .founder-hero .container { position: relative; z-index: 1; width: min(var(--container), calc(100% - 48px)); }
-.founder-copy { max-width: 760px; }
+.founder-copy { max-width: 620px; }
 .founder-copy h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .founder-copy h1 .grad { display: inline-block; padding-bottom: .08em; background-image: linear-gradient(100deg, #67BDFF 0%, #8A8CFF 48%, #F07CFF 100%); }
 .founder-copy .lead { margin-top: 26px; color: #C9CBE0; max-width: 56ch; }
@@ -265,9 +272,12 @@
 
 @media (max-width: 1100px) { .card-facts.wide dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card-facts.wide div { border-top: 1px solid var(--stroke); } .card-facts.wide div:nth-child(-n+2) { border-top: 0; } }
 @media (max-width: 760px) {
-  .founder-hero.dark { border-radius: 0 0 28px 28px; }
+  .founder-hero.dark { display: block; min-height: 0; border-radius: 0 0 28px 28px; padding: 0 0 44px; }
+  .founder-bg { position: relative; inset: auto; margin-bottom: -34px; }
+  .founder-bg img { height: auto; aspect-ratio: 4 / 3.3; object-position: 60% 20%; }
+  .founder-bg::after { background: linear-gradient(0deg, rgba(7, 7, 13, 1) 0%, rgba(7, 7, 13, .5) 22%, rgba(7, 7, 13, 0) 50%), linear-gradient(180deg, rgba(7, 7, 13, .75) 0%, rgba(7, 7, 13, 0) 28%); }
   .founder-story { grid-template-columns: 1fr; }
   .founder-figure { position: static; width: 210px; rotate: -1.2deg; }
 }
 @media (max-width: 560px) { .card-facts.wide dl { grid-template-columns: 1fr; } .card-facts.wide div:nth-child(2) { border-top: 1px solid var(--stroke); } }
-@media (prefers-reduced-motion: reduce) { .founder-copy h1, .founder-copy .lead { animation: none; } .founder-figure { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .founder-copy h1, .founder-copy .lead, .founder-bg img { animation: none; } .founder-figure { transition: none; } }
