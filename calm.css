@@ -220,14 +220,14 @@
 /* a bunny hops along the loading line while it fills */
 .am-loader-in { width: min(300px, 66vw); }
 .am-loader-hop { position: relative; height: 128px; }
-.am-loader-bunny { position: absolute; bottom: -9px; left: 0; width: 84px; margin-left: -42px; animation: am-travel 2.9s cubic-bezier(.3, 0, .3, 1) both; }
-/* the logo's own rabbit, unaltered: it only moves */
-.am-loader-bunny img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: am-hop .58s cubic-bezier(.3, 0, .5, 1) infinite; }
+.am-loader-bunny { position: absolute; bottom: -4px; left: 0; width: 104px; margin-left: -52px; animation: am-travel 2.9s cubic-bezier(.3, 0, .3, 1) both; }
+/* the logo's rabbit out of its ring: same neon look, drawn in full, mid-leap */
+.am-loader-bunny img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: am-hop .58s cubic-bezier(.45, 0, .55, 1) infinite; }
 .am-loader-line { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .am-loader-line i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(100deg, #32B7FF 0%, #575CFF 48%, #E84DFF 100%); width: 0; animation: am-fill 2.9s cubic-bezier(.3, 0, .3, 1) both; }
 @keyframes am-travel { from { left: 0; } to { left: 100%; } }
 @keyframes am-fill { from { width: 0; } to { width: 100%; } }
-@keyframes am-hop { 0%, 100% { transform: translateY(0) rotate(0deg); } 20% { transform: translateY(-10px) rotate(-6deg); } 50% { transform: translateY(-26px) rotate(0deg); } 80% { transform: translateY(-10px) rotate(5deg); } }
+@keyframes am-hop { 0%, 100% { transform: translateY(0) rotate(9deg); } 50% { transform: translateY(-30px) rotate(-9deg); } }
 .am-loading body { overflow: hidden; }
 
 

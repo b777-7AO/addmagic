@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "30"  # cache-buster for css/js
+V = "31"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -391,7 +391,7 @@ def header(current):
         f'<li><a href="{h}"{" aria-current=page" if h == current else ""}><span data-i18n="{k}">{K[k][0]}</span></a></li>'
         for h, k in ALL)
     return f"""{SPRITE}
-<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><img src="assets/loader-rabbit.webp" alt="" width="222" height="240" decoding="sync"></span></div><div class="am-loader-line"><i></i></div></div></div>
+<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><img src="assets/loader-rabbit.webp" alt="" width="288" height="260" decoding="sync"></span></div><div class="am-loader-line"><i></i></div></div></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">
