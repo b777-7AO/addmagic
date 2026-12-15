@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · addmagic</title>
-<meta name="description" content="addmagic is a marketing automation studio in Bensheim, Germany, founded by Julian Degen. AI engineering combined with real marketing and creative craft.">
+<meta name="description" content="addmagic was founded by Julian Leon Degen. A background in marketing strategy and online branding, and in bringing AI into companies that had never thought of it.">
 <meta name="theme-color" content="#F5F5FD">
 <link rel="canonical" href="https://b777-7ao.github.io/addmagic/about.html">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
@@ -12,14 +12,14 @@
 <link rel="preload" href="assets/fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=25">
-<link rel="stylesheet" href="fx.css?v=25">
-<link rel="stylesheet" href="calm.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="fx.css?v=26">
+<link rel="stylesheet" href="calm.css?v=26">
 <script>
 (function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;if(!sessionStorage.getItem('am-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('am-loading')}catch(e){}})();
 </script>
 </head>
-<body class="inner">
+<body class="inner has-hero">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
@@ -67,27 +67,42 @@
   </div>
 </div>
 <main id="main">
-  <section class="container page-head">
-    <h1 data-i18n="ab.title">Built by someone who has done the manual version of the job.</h1>
-    <p class="lead" data-i18n="ab.sub">addmagic is a small studio in Bensheim that combines AI engineering with real marketing and creative craft. We automate the repetitive part of marketing so small teams keep their time for ideas and judgement.</p>
+  <section class="founder-hero dark" aria-labelledby="fh-title">
+    <picture class="founder-photo">
+      <source media="(max-width: 860px)" srcset="assets/founder-wide-m.webp" width="1032" height="941">
+      <img src="assets/founder-wide.webp" alt="Julian Leon Degen, founder of addmagic, seated in a wooden armchair" data-i18n-alt="ab.alt1" width="1672" height="941" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="container">
+      <div class="founder-copy">
+        <h1 id="fh-title"><span data-i18n="ab.h1a">We make the unattractive</span> <span class="grad" data-i18n="ab.h1b">attractive.</span></h1>
+        <p class="lead" data-i18n="ab.lead">The marketing you kept postponing. The brand that never felt like you. The AI you assumed was for other companies. addmagic turns them into something you want to show.</p>
+        <p class="founder-sig"><b>Julian Leon Degen</b><span data-i18n="ab.role">Founder of addmagic</span></p>
+      </div>
+    </div>
   </section>
 
-  <section class="container about-grid">
+  <section class="container founder-story">
+    <figure class="founder-figure reveal">
+      <img src="assets/founder-portrait.webp" alt="Portrait of Julian Leon Degen" data-i18n-alt="ab.alt2" width="1122" height="1402" loading="lazy" decoding="async">
+    </figure>
     <div class="prose reveal">
-      <p data-i18n="ab.p1">Before addmagic, the founder worked on the agency side of marketing: campaign planning, content, social media and brand websites for companies that sell real products to real buyers. The same pattern showed up everywhere. Good people spending their afternoons exporting leads, resizing creatives, copying numbers into sheets and writing the same follow-up for the twelfth time.</p>
-      <p data-i18n="ab.p2"><strong>addmagic exists to hand that part to systems.</strong> Not by selling a new platform, but by building inside the CRM, the ad accounts, the content and analytics tools a team already pays for. Every flow has a step where a person decides, and every flow is described on one page the whole team can read.</p>
-      <p data-i18n="ab.p3">The automations are built by someone who has written the campaign brief, drafted the LinkedIn post and sat in the Monday reporting meeting. That is the difference between an automation that runs and one that reads like good marketing.</p>
-      <p data-i18n="ab.p4">We are at the beginning. There is no client wall on this site because we would rather show you how a flow runs than claim results we cannot yet prove. If you want to be one of the first teams whose nights look like the example on our home page, write to us.</p>
+      <h2 data-i18n="ab.h2">Hi, I'm Julian.</h2>
+      <p data-i18n="ab.p1">My background is in marketing strategy and online branding. I have developed strategies that worked, and along the way I learned what makes a brand worth a second look online: a clear position, a consistent face and a reason to come back.</p>
+      <p data-i18n="ab.p2"><strong>I have also brought AI into companies that had never even thought of it.</strong> Not as an experiment on the side, but in the middle of the daily work, where it takes over the repetitive tasks.</p>
+      <p data-i18n="ab.p3">That is what addmagic is built on. Almost every company has something it finds unattractive itself: the website nobody likes to send, the social channel that went quiet, or AI that sounds like a topic for someone else. That is exactly what we take on, and we turn it into something you want to show.</p>
+      <p data-i18n="ab.p4">You work with me directly. I listen first, say plainly what I would do and why, and then build it together with you.</p>
       <a class="more" href="contact.html"><span data-i18n="ab.more">Write to Julian</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <aside class="card-facts reveal" aria-label="Company facts">
+  </section>
+
+  <section class="container founder-facts">
+    <aside class="card-facts wide reveal" aria-label="Company facts">
       <dl>
         <div><dt data-i18n="ab.f1">Company</dt><dd>AddMagic UG (haftungsbeschränkt)</dd></div>
-        <div><dt data-i18n="ab.f2">Founder</dt><dd>Julian Degen</dd></div>
+        <div><dt data-i18n="ab.f2">Founder</dt><dd>Julian Leon Degen</dd></div>
         <div><dt data-i18n="ab.f3">Based in</dt><dd data-i18n="ab.f3v">Bensheim, Hesse, Germany</dd></div>
         <div><dt data-i18n="ab.f4">Register</dt><dd>Amtsgericht Darmstadt, HRB 109646</dd></div>
         <div><dt data-i18n="ab.f5">Works in</dt><dd data-i18n="ab.f5v">German and English, across Germany and Europe</dd></div>
-        <div><dt data-i18n="ab.f6">Focus</dt><dd data-i18n="ab.f6v">Marketing teams in companies of 10 to 200 people</dd></div>
       </dl>
     </aside>
   </section>
@@ -153,9 +168,9 @@
   <ul class="guide-results"></ul>
   <p class="guide-note" data-i18n="g.note">The rabbit searches this website. It is not a chatbot and sends nothing anywhere.</p>
 </aside>
-<script src="i18n.js?v=25" defer></script>
-<script src="app.js?v=25" defer></script>
-<script src="fx.js?v=25" defer></script>
-<script src="guide.js?v=25" defer></script>
+<script src="i18n.js?v=26" defer></script>
+<script src="app.js?v=26" defer></script>
+<script src="fx.js?v=26" defer></script>
+<script src="guide.js?v=26" defer></script>
 </body>
 </html>

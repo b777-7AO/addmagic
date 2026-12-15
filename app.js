@@ -95,12 +95,17 @@
       'pq.4.t': 'Built by a marketer', 'pq.4.d': 'The founder planned campaigns, wrote content and ran social media before building automations. The output has to read like good marketing.',
       'pc.ct': 'Start with the Discover half-day.', 'pc.cttext': 'Tell us about your tools and your most repetitive task. We reply personally and propose a date.', 'pc.ctb': 'See the four systems',
       /* about */
-      'ab.title': 'Built by someone who has done the manual version of the job.',
-      'ab.sub': 'addmagic is a small studio in Bensheim that combines AI engineering with real marketing and creative craft. We automate the repetitive part of marketing so small teams keep their time for ideas and judgement.',
-      'ab.p1': 'Before addmagic, the founder worked on the agency side of marketing: campaign planning, content, social media and brand websites for companies that sell real products to real buyers. The same pattern showed up everywhere. Good people spending their afternoons exporting leads, resizing creatives, copying numbers into sheets and writing the same follow-up for the twelfth time.',
-      'ab.p2': '<strong>addmagic exists to hand that part to systems.</strong> Not by selling a new platform, but by building inside the CRM, the ad accounts, the content and analytics tools a team already pays for. Every flow has a step where a person decides, and every flow is described on one page the whole team can read.',
-      'ab.p3': 'The automations are built by someone who has written the campaign brief, drafted the LinkedIn post and sat in the Monday reporting meeting. That is the difference between an automation that runs and one that reads like good marketing.',
-      'ab.p4': 'We are at the beginning. There is no client wall on this site because we would rather show you how a flow runs than claim results we cannot yet prove. If you want to be one of the first teams whose nights look like the example on our home page, write to us.',
+      'ab.h1a': 'We make the unattractive',
+      'ab.h1b': 'attractive.',
+      'ab.lead': 'The marketing you kept postponing. The brand that never felt like you. The AI you assumed was for other companies. addmagic turns them into something you want to show.',
+      'ab.role': 'Founder of addmagic',
+      'ab.h2': 'Hi, I\'m Julian.',
+      'ab.alt1': 'Julian Leon Degen, founder of addmagic, seated in a wooden armchair',
+      'ab.alt2': 'Portrait of Julian Leon Degen',
+      'ab.p1': 'My background is in marketing strategy and online branding. I have developed strategies that worked, and along the way I learned what makes a brand worth a second look online: a clear position, a consistent face and a reason to come back.',
+      'ab.p2': '<strong>I have also brought AI into companies that had never even thought of it.</strong> Not as an experiment on the side, but in the middle of the daily work, where it takes over the repetitive tasks.',
+      'ab.p3': 'That is what addmagic is built on. Almost every company has something it finds unattractive itself: the website nobody likes to send, the social channel that went quiet, or AI that sounds like a topic for someone else. That is exactly what we take on, and we turn it into something you want to show.',
+      'ab.p4': 'You work with me directly. I listen first, say plainly what I would do and why, and then build it together with you.',
       'ab.more': 'Write to Julian', 'ab.pr': 'Five things we hold ourselves to.',
       'ab.f1': 'Company', 'ab.f2': 'Founder', 'ab.f3': 'Based in', 'ab.f3v': 'Bensheim, Hesse, Germany', 'ab.f4': 'Register', 'ab.f5': 'Works in', 'ab.f5v': 'German and English, across Germany and Europe', 'ab.f6': 'Focus', 'ab.f6v': 'Marketing teams in companies of 10 to 200 people',
       /* contact */
@@ -213,12 +218,17 @@
       'pq.4.t': 'Gebaut von einem Marketer', 'pq.4.d': 'Der Gründer hat Kampagnen geplant, Content geschrieben und Social Media betreut, bevor er Automatisierungen gebaut hat. Das Ergebnis muss sich wie gutes Marketing lesen.',
       'pc.ct': 'Fangen Sie mit dem halben Tag Verstehen an.', 'pc.cttext': 'Erzählen Sie uns von Ihren Tools und Ihrer lästigsten Routineaufgabe. Wir antworten persönlich und schlagen einen Termin vor.', 'pc.ctb': 'Die vier Systeme ansehen',
       /* about */
-      'ab.title': 'Gebaut von jemandem, der die Handarbeit selbst gemacht hat.',
-      'ab.sub': 'addmagic ist ein kleines Studio in Bensheim, das KI-Engineering mit echtem Marketing- und Kreativhandwerk verbindet. Wir automatisieren den wiederkehrenden Teil des Marketings, damit kleine Teams ihre Zeit für Ideen und Urteilsvermögen behalten.',
-      'ab.p1': 'Vor addmagic hat der Gründer auf Agenturseite im Marketing gearbeitet: Kampagnenplanung, Content, Social Media und Markenwebsites für Unternehmen, die echte Produkte an echte Käufer verkaufen. Überall zeigte sich dasselbe Muster. Gute Leute verbringen ihre Nachmittage damit, Leads zu exportieren, Motive anzupassen, Zahlen in Tabellen zu kopieren und zum zwölften Mal dasselbe Follow-up zu schreiben.',
-      'ab.p2': '<strong>addmagic gibt es, um diesen Teil an Systeme zu übergeben.</strong> Nicht mit einer neuen Plattform, sondern gebaut im CRM, in den Werbekonten, in den Content- und Analytics-Tools, die ein Team ohnehin bezahlt. Jeder Ablauf hat einen Schritt, an dem ein Mensch entscheidet, und jeder Ablauf ist auf einer Seite beschrieben, die das ganze Team lesen kann.',
-      'ab.p3': 'Die Automatisierungen baut jemand, der das Kampagnen-Briefing geschrieben, den LinkedIn-Post entworfen und im Montags-Reporting gesessen hat. Das ist der Unterschied zwischen einer Automatisierung, die läuft, und einer, die sich wie gutes Marketing liest.',
-      'ab.p4': 'Wir stehen am Anfang. Auf dieser Website gibt es keine Kundenwand, weil wir Ihnen lieber zeigen, wie ein Ablauf läuft, als Ergebnisse zu behaupten, die wir noch nicht belegen können. Wenn Sie zu den ersten Teams gehören wollen, deren Nächte wie das Beispiel auf unserer Startseite aussehen, schreiben Sie uns.',
+      'ab.h1a': 'Wir machen das Unattraktive',
+      'ab.h1b': 'attraktiv.',
+      'ab.lead': 'Das Marketing, das Sie immer wieder verschoben haben. Die Marke, die sich nie nach Ihnen angefühlt hat. Die KI, die Sie für ein Thema anderer Unternehmen hielten. addmagic macht daraus etwas, das Sie gern zeigen.',
+      'ab.role': 'Gründer von addmagic',
+      'ab.h2': 'Hallo, ich bin Julian.',
+      'ab.alt1': 'Julian Leon Degen, Gründer von addmagic, in einem Holzsessel sitzend',
+      'ab.alt2': 'Porträt von Julian Leon Degen',
+      'ab.p1': 'Ich komme aus der Marketingstrategie und dem Online-Branding. Ich habe Strategien entwickelt, die aufgegangen sind, und dabei gelernt, was eine Marke im Netz sehenswert macht: eine klare Position, ein einheitlicher Auftritt und ein Grund, wiederzukommen.',
+      'ab.p2': '<strong>Außerdem habe ich KI in Unternehmen eingeführt, die nie daran gedacht hatten.</strong> Nicht als Experiment nebenher, sondern mitten im Tagesgeschäft, wo sie die wiederkehrenden Aufgaben übernimmt.',
+      'ab.p3': 'Darauf baut addmagic auf. Fast jedes Unternehmen hat etwas, das es selbst unattraktiv findet: die Website, die niemand gern verschickt, den Social-Media-Kanal, der eingeschlafen ist, oder KI, die nach einem Thema für andere klingt. Genau das nehmen wir uns vor und machen daraus etwas, das Sie gern zeigen.',
+      'ab.p4': 'Sie arbeiten direkt mit mir. Ich höre erst zu, sage offen, was ich tun würde und warum, und setze es dann gemeinsam mit Ihnen um.',
       'ab.more': 'Julian schreiben', 'ab.pr': 'Fünf Dinge, an die wir uns halten.',
       'ab.f1': 'Unternehmen', 'ab.f2': 'Gründer', 'ab.f3': 'Sitz', 'ab.f3v': 'Bensheim, Hessen', 'ab.f4': 'Register', 'ab.f5': 'Arbeitet auf', 'ab.f5v': 'Deutsch und Englisch, in Deutschland und Europa', 'ab.f6': 'Fokus', 'ab.f6v': 'Marketing-Teams in Unternehmen mit 10 bis 200 Mitarbeitenden',
       /* contact */
@@ -258,6 +268,7 @@
     $$('[data-i18n-list]').forEach(el => { const v = d[el.dataset.i18nList]; if (v == null) return; el.innerHTML = v.split('|').map(x => '<li>' + x.replace(/</g, '&lt;') + '</li>').join(''); });
     $$('[data-i18n-paras]').forEach(el => { const v = d[el.dataset.i18nParas]; if (v == null) return; el.innerHTML = v.split('|').map(x => '<p>' + x.replace(/</g, '&lt;') + '</p>').join(''); });
     $$('[data-i18n-ph]').forEach(el => { const v = d[el.dataset.i18nPh]; if (v != null) el.setAttribute('placeholder', v); });
+    $$('[data-i18n-alt]').forEach(el => { const v = d[el.dataset.i18nAlt]; if (v != null) el.setAttribute('alt', v); });
     $$('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; if (d[k] != null) el.setAttribute('aria-label', d[k]); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     updateThemeLabel();
