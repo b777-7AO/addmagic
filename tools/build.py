@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "29"  # cache-buster for css/js
+V = "30"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -391,7 +391,7 @@ def header(current):
         f'<li><a href="{h}"{" aria-current=page" if h == current else ""}><span data-i18n="{k}">{K[k][0]}</span></a></li>'
         for h, k in ALL)
     return f"""{SPRITE}
-<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><svg viewBox="0 0 64 48" fill="#fff"><ellipse class="ear" cx="42.500" cy="9" rx="3" ry="9.500" transform="rotate(-14 42.500 9)"/><ellipse class="ear" cx="48.500" cy="10" rx="2.800" ry="9" transform="rotate(12 48.500 10)"/><circle cx="9" cy="27" r="4.300"/><ellipse cx="26" cy="30" rx="16.500" ry="11.500"/><circle cx="45.500" cy="22" r="8.700"/><ellipse cx="20" cy="41.500" rx="9.500" ry="3.500"/><ellipse cx="40" cy="42" rx="5.500" ry="2.700"/><circle cx="48.800" cy="20.500" r="1.200" fill="#07070D"/></svg></span></div><div class="am-loader-line"><i></i></div></div></div>
+<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><img src="assets/loader-rabbit.webp" alt="" width="222" height="240" decoding="sync"></span></div><div class="am-loader-line"><i></i></div></div></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">

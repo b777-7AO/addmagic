@@ -24,7 +24,7 @@
     const t0 = performance.now(); let done = false;
     const finish = () => { if (done) return; done = true;
       setTimeout(() => { root.classList.add('am-loaded'); try { sessionStorage.setItem('am-seen', '1'); } catch (e) {}
-        setTimeout(() => root.classList.remove('am-loading', 'am-loaded'), 700); }, Math.max(0, 1800 - (performance.now() - t0))); };
+        setTimeout(() => root.classList.remove('am-loading', 'am-loaded'), 700); }, Math.max(0, 3100 - (performance.now() - t0))); };
     if (document.readyState === 'complete') finish(); else addEventListener('load', finish, { once: true });
     setTimeout(finish, 3000);   // never hold the page for a slow file
   }
