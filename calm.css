@@ -217,11 +217,18 @@
 .am-loader { display: none; }
 .am-loading .am-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 400; background: #07070D; transition: opacity .6s var(--ease); }
 .am-loading.am-loaded .am-loader { opacity: 0; pointer-events: none; }
-.am-loader-disc { width: 132px; height: 132px; border-radius: 50%; background: #000; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 60px rgba(120, 90, 255, .35); display: grid; place-items: center; }
-.am-loader-disc svg { width: 104px; height: 104px; overflow: visible; }
-.am-loader-ring { fill: none; stroke: rgba(255, 255, 255, .18); stroke-width: 3; }
-.am-loader-run { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 26 74; animation: am-run 1.05s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .8)); }
-@keyframes am-run { to { stroke-dashoffset: -100; } }
+/* a bunny hops along the loading line while it fills */
+.am-loader-in { width: min(260px, 62vw); }
+.am-loader-hop { position: relative; height: 74px; }
+.am-loader-bunny { position: absolute; bottom: 2px; left: 0; width: 54px; margin-left: -27px; animation: am-travel 1.7s cubic-bezier(.3, 0, .3, 1) both; }
+.am-loader-bunny svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; animation: am-hop .425s cubic-bezier(.3, 0, .5, 1) infinite; filter: drop-shadow(0 0 10px rgba(150, 130, 255, .55)); }
+.am-loader-bunny .ear { transform-box: fill-box; transform-origin: 50% 100%; animation: am-ear .425s ease-in-out infinite; }
+.am-loader-line { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.am-loader-line i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(100deg, #32B7FF 0%, #575CFF 48%, #E84DFF 100%); width: 0; animation: am-fill 1.7s cubic-bezier(.3, 0, .3, 1) both; }
+@keyframes am-travel { from { left: 0; } to { left: 100%; } }
+@keyframes am-fill { from { width: 0; } to { width: 100%; } }
+@keyframes am-hop { 0%, 100% { transform: translateY(0) scale(1.08, .9); } 18% { transform: translateY(-6px) scale(.94, 1.08) rotate(-8deg); } 50% { transform: translateY(-24px) scale(1, 1) rotate(0deg); } 82% { transform: translateY(-6px) scale(.96, 1.05) rotate(7deg); } }
+@keyframes am-ear { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
 .am-loading body { overflow: hidden; }
 
 

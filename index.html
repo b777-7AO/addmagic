@@ -18,9 +18,9 @@
 <link rel="preload" href="assets/fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=28">
-<link rel="stylesheet" href="fx.css?v=28">
-<link rel="stylesheet" href="calm.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="fx.css?v=29">
+<link rel="stylesheet" href="calm.css?v=29">
 <script>
 (function(){try{var d=document.documentElement;d.dataset.theme='light';var l=localStorage.getItem('am-lang');if(!l){l=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en'}d.lang=l;if(!sessionStorage.getItem('am-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('am-loading')}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
 </svg>
-<div class="am-loader" aria-hidden="true"><span class="am-loader-disc"><svg viewBox="0 0 120 120"><ellipse class="am-loader-ring" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)"/><ellipse class="am-loader-run" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)" pathLength="100"/></svg></span></div>
+<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><svg viewBox="0 0 64 48" fill="#fff"><ellipse class="ear" cx="42.500" cy="9" rx="3" ry="9.500" transform="rotate(-14 42.500 9)"/><ellipse class="ear" cx="48.500" cy="10" rx="2.800" ry="9" transform="rotate(12 48.500 10)"/><circle cx="9" cy="27" r="4.300"/><ellipse cx="26" cy="30" rx="16.500" ry="11.500"/><circle cx="45.500" cy="22" r="8.700"/><ellipse cx="20" cy="41.500" rx="9.500" ry="3.500"/><ellipse cx="40" cy="42" rx="5.500" ry="2.700"/><circle cx="48.800" cy="20.500" r="1.200" fill="#07070D"/></svg></span></div><div class="am-loader-line"><i></i></div></div></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">
@@ -105,8 +105,28 @@
 <section class="calm-sec" aria-labelledby="wk-title">
   <div class="container">
     <h2 id="wk-title" data-i18n="wk.h">Selected work</h2>
-    <p class="lead" data-i18n="wk.lead">Websites, product experiences and interactive tools, designed and built by us.</p>
-    <ul class="calm-work"><li><a class="work-card" href="case-dtt.html" data-cursor="view" data-slug="dtt" data-scroll="assets/work/dtt-scroll.webp">
+    <p class="lead" data-i18n="wk.lead">Websites, interactive tools, social media and ongoing website care.</p>
+    <ul class="calm-work"><li><a class="work-card" href="case-schmoll-asia.html" data-cursor="view" data-slug="schmoll-asia">
+      <span class="work-frame" style="view-transition-name:w-schmoll-asia">
+        <img class="work-cover" src="assets/work/schmoll-asia-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
+        
+      </span>
+      <span class="work-meta">
+        <span class="work-name">Schmoll Asia Pacific</span>
+        <span class="work-type" data-i18n="w.schmoll-asia.type">Company website</span>
+        <span class="work-year">2026</span>
+      </span>
+    </a></li><li><a class="work-card" href="case-das.html" data-cursor="view" data-slug="das">
+      <span class="work-frame" style="view-transition-name:w-das">
+        <img class="work-cover" src="assets/work/das-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
+        
+      </span>
+      <span class="work-meta">
+        <span class="work-name">DAS Automation</span>
+        <span class="work-type" data-i18n="w.das.type">Company website</span>
+        <span class="work-year">2026</span>
+      </span>
+    </a></li><li><a class="work-card" href="case-dtt.html" data-cursor="view" data-slug="dtt" data-scroll="assets/work/dtt-scroll.webp">
       <span class="work-frame" style="view-transition-name:w-dtt">
         <img class="work-cover" src="assets/work/dtt-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
         <img class="work-scroll" src="assets/work/dtt-scroll.webp" alt="" loading="lazy" decoding="async">
@@ -114,26 +134,6 @@
       <span class="work-meta">
         <span class="work-name">DTT Tor-Studio</span>
         <span class="work-type" data-i18n="w.dtt.type">Website and 3D configurator</span>
-        <span class="work-year">2026</span>
-      </span>
-    </a></li><li><a class="work-card" href="case-cardiosim.html" data-cursor="view" data-slug="cardiosim">
-      <span class="work-frame" style="view-transition-name:w-cardiosim">
-        <img class="work-cover" src="assets/work/cardiosim-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
-        
-      </span>
-      <span class="work-meta">
-        <span class="work-name">CardioSim</span>
-        <span class="work-type" data-i18n="w.cardiosim.type">Product website with 3D viewer</span>
-        <span class="work-year">2026</span>
-      </span>
-    </a></li><li><a class="work-card" href="case-tc-biblis.html" data-cursor="view" data-slug="tc-biblis" data-scroll="assets/work/tc-biblis-scroll.webp">
-      <span class="work-frame" style="view-transition-name:w-tc-biblis">
-        <img class="work-cover" src="assets/work/tc-biblis-cover.webp" alt="" loading="lazy" decoding="async" width="1400" height="875">
-        <img class="work-scroll" src="assets/work/tc-biblis-scroll.webp" alt="" loading="lazy" decoding="async">
-      </span>
-      <span class="work-meta">
-        <span class="work-name">TC Biblis</span>
-        <span class="work-type" data-i18n="w.tc-biblis.type">Club website</span>
         <span class="work-year">2026</span>
       </span>
     </a></li></ul>
@@ -184,9 +184,9 @@
   <p class="guide-note" data-i18n="g.note">The rabbit searches this website. It is not a chatbot and sends nothing anywhere.</p>
 </aside>
 
-<script src="i18n.js?v=28" defer></script>
-<script src="app.js?v=28" defer></script>
-<script src="fx.js?v=28" defer></script>
-<script src="guide.js?v=28" defer></script>
+<script src="i18n.js?v=29" defer></script>
+<script src="app.js?v=29" defer></script>
+<script src="fx.js?v=29" defer></script>
+<script src="guide.js?v=29" defer></script>
 </body>
 </html>

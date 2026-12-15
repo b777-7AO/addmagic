@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "28"  # cache-buster for css/js
+V = "29"  # cache-buster for css/js
 
 # --------------------------------------------------------------------------
 # Copy: key -> (English, German). Keys in HTML_KEYS may contain markup.
@@ -163,8 +163,8 @@ K = {
 
     # ---- home: work + close
     "wk.h": ("Selected work", "Ausgewählte Arbeiten"),
-    "wk.lead": ("Websites, product experiences and interactive tools, designed and built by us.",
-                "Websites, Produkterlebnisse und interaktive Werkzeuge, von uns entworfen und gebaut."),
+    "wk.lead": ("Websites, interactive tools, social media and ongoing website care.",
+                "Websites, interaktive Werkzeuge, Social Media und laufende Website-Betreuung."),
     "wk.all": ("All projects", "Alle Projekte"),
     "wk.prev": ("Previous project", "Vorheriges Projekt"),
     "wk.next": ("Next project", "Nächstes Projekt"),
@@ -185,7 +185,7 @@ K = {
     "wkp.lead": ("A selection of projects. Each one is live and linked.", "Eine Auswahl an Projekten. Jedes ist online und verlinkt."),
     "cs.type": ("Type", "Art"), "cs.year": ("Year", "Jahr"), "cs.scope": ("Scope", "Umfang"),
     "cs.stack": ("Built with", "Gebaut mit"), "cs.live": ("Visit the live site", "Zur Live-Seite"),
-    "cs.what": ("What it is", "Worum es geht"), "cs.built": ("What we built", "Was wir gebaut haben"),
+    "cs.what": ("What it is", "Worum es geht"), "cs.built": ("What we did", "Was wir gemacht haben"),
     "cs.next": ("Next project", "Nächstes Projekt"), "cs.back": ("All projects", "Alle Projekte"),
     "cs.shot": ("Screenshot of the live site", "Screenshot der Live-Seite"),
 
@@ -255,6 +255,22 @@ SERVICES = [  # id, accent, related work filter
 # Remove an entry here and rerun the script to take a project off the site.
 # --------------------------------------------------------------------------
 WORK = [
+    dict(slug="schmoll-asia", name="Schmoll Asia Pacific", year="2026", url="https://schmoll-asia.com/", scroll=False, services="web seo",
+         type=("Company website", "Unternehmenswebsite"),
+         scope=("Custom WordPress theme, product pages, media hub", "Eigenes WordPress-Theme, Produktseiten, Media Hub"),
+         stack="WordPress, custom theme, PHP, JavaScript",
+         what=("The website of Schmoll Asia Pacific, the localized service team for Schmoll machines for printed circuit board production.",
+               "Die Website von Schmoll Asia Pacific, dem Serviceteam vor Ort für Schmoll-Maschinen zur Leiterplattenfertigung."),
+         built=("The site rebuilt as a custom theme|A media hub with article pages|Product pages with brochures and self-hosted videos|A new header and a footer with a contact form",
+                "Die Website als eigenes Theme neu aufgebaut|Ein Media Hub mit Artikelseiten|Produktseiten mit Broschüren und selbst gehosteten Videos|Ein neuer Header und ein Footer mit Kontaktformular")),
+    dict(slug="das", name="DAS Automation", year="2026", url="https://das-automation.com/", scroll=False, services="web",
+         type=("Company website", "Unternehmenswebsite"),
+         scope=("German and English site as a custom WordPress theme", "Deutsche und englische Website als eigenes WordPress-Theme"),
+         stack="WordPress, custom theme, HTML, CSS, JavaScript",
+         what=("The website of a maker of drives and controls for industrial doors, in German and English.",
+               "Die Website eines Herstellers von Antrieben und Steuerungen für Industrietore, auf Deutsch und Englisch."),
+         built=("The site packaged as a WordPress theme and put live on the company's domain|Redirects from the addresses of the old site|A floating navigation with a language switcher|Hero pictures and a loading screen with the gear from the logo",
+                "Die Website als WordPress-Theme verpackt und auf der Domain des Unternehmens live gestellt|Weiterleitungen von den Adressen der alten Website|Eine schwebende Navigation mit Sprachwahl|Titelbilder und ein Ladebildschirm mit dem Zahnrad aus dem Logo")),
     dict(slug="dtt", name="DTT Tor-Studio", year="2026", url="https://b777-7ao.github.io/DTT/", scroll=True, services="web brand",
          type=("Website and 3D configurator", "Website und 3D-Konfigurator"),
          scope=("15-page website, real-time door configurator", "Website mit 15 Seiten, Tor-Konfigurator in Echtzeit"),
@@ -263,6 +279,34 @@ WORK = [
                "Eine deutsche Website für einen Anbieter von Garagen- und Industrietoren, mit einem Konfigurator, der das Tor beim Zusammenstellen in 3D zeigt."),
          built=("A product studio that shows the door on its own, on a house, or over the visitor's own photo|Door designs, finishes and colours modelled from the product catalogue|A price indication that follows the configuration|German copy and page structure for fifteen pages",
                 "Ein Produktstudio, das das Tor einzeln, am Haus oder über dem eigenen Foto zeigt|Tordesigns, Oberflächen und Farben nach dem Produktkatalog modelliert|Eine Preisindikation, die der Konfiguration folgt|Deutsche Texte und Seitenstruktur für fünfzehn Seiten")),
+    dict(slug="loading-systems", name="Loading Systems Deutschland", year="2026", url="https://www.loading-systems.com/de-de", scroll=False, services="mkt",
+         type=("Social media content", "Social-Media-Inhalte"),
+         scope=("Weekly LinkedIn posts for the country pages", "Wöchentliche LinkedIn-Beiträge für die Länderseiten"),
+         stack="LinkedIn, Instagram, Facebook, Semrush Social",
+         what=("Weekly social media posts for a supplier of loading bay equipment: dock levellers, industrial doors and dock shelters.",
+               "Wöchentliche Social-Media-Beiträge für einen Anbieter von Verladetechnik: Überladebrücken, Industrietore und Torabdichtungen."),
+         built=("One post a week for each country page, written natively in each language|Germany also on Instagram and Facebook|Every picture checked against the product in the text|Topics planned from search data",
+                "Ein Beitrag pro Woche für jede Länderseite, in jeder Sprache muttersprachlich geschrieben|Deutschland zusätzlich auf Instagram und Facebook|Jedes Bild mit dem Produkt im Text abgeglichen|Themen aus Suchdaten geplant")),
+    dict(slug="assxlhmt", name="ASS x LHMT", year="2026", url="https://assxlhmt.de/", scroll=False, services="web",
+         type=("Website care, careers and news", "Website-Betreuung, Karriere und News"),
+         scope=("Careers page, news section, ongoing updates", "Karriereseite, News-Bereich, laufende Pflege"),
+         stack="WordPress, Divi",
+         what=("The website of a maker of automation for printed circuit board production, in German and English.",
+               "Die Website eines Herstellers von Automation für die Leiterplattenfertigung, auf Deutsch und Englisch."),
+         built=("A careers page with the open positions|A news section that shows the company's LinkedIn articles as web pages|A phone layout that brings the job listings to the top",
+                "Eine Karriereseite mit den offenen Stellen|Ein News-Bereich, der die LinkedIn-Beiträge des Unternehmens als Webseiten zeigt|Eine Handy-Ansicht, in der die Stellen ganz oben stehen")),
+    dict(slug="hifa", name="HIFA Technology", year="2026", url="https://hifa.tech/", scroll=False, services="web seo",
+         type=("Website care and search optimisation", "Website-Betreuung und Suchmaschinenoptimierung"),
+         scope=("Maintenance, page descriptions, clean-up", "Wartung, Seitenbeschreibungen, Aufräumen"),
+         stack="WordPress, Divi",
+         what=("The website of a precision manufacturing company, in English, Chinese and German.",
+               "Die Website eines Unternehmens für Präzisionsfertigung, auf Englisch, Chinesisch und Deutsch."),
+         built=("Search descriptions written for 51 pages|Theme and plugin updates|Old demo and duplicate pages cleared out|The contact address changed across the site",
+                "Suchbeschreibungen für 51 Seiten geschrieben|Updates für Theme und Plugins|Alte Demo- und doppelte Seiten entfernt|Die Kontaktadresse auf der ganzen Website geändert")),
+    dict(slug="schmoll-america", name="Schmoll America", year="2026", url="https://www.schmollamerica.com/", scroll=False, services="web",
+         type=("Company website", "Unternehmenswebsite"), scope=None, stack=None, built=None,
+         what=("The website of Schmoll America, presenting the Schmoll group and its product range.",
+               "Die Website von Schmoll America, die die Schmoll-Gruppe und ihr Produktprogramm vorstellt.")),
     dict(slug="cardiosim", name="CardioSim", year="2026", url="https://b777-7ao.github.io/cardiosim/", scroll=False, services="web brand",
          type=("Product website with 3D viewer", "Produkt-Website mit 3D-Ansicht"),
          scope=("Single-product site, brand mark, interactive 3D model", "Ein-Produkt-Seite, Markenzeichen, interaktives 3D-Modell"),
@@ -298,7 +342,9 @@ WORK = [
 ]
 for w in WORK:
     s = w["slug"]
-    K[f"w.{s}.type"] = w["type"]; K[f"w.{s}.scope"] = w["scope"]; K[f"w.{s}.what"] = w["what"]; K[f"w.{s}.built"] = w["built"]
+    K[f"w.{s}.type"] = w["type"]; K[f"w.{s}.what"] = w["what"]
+    if w.get("scope"): K[f"w.{s}.scope"] = w["scope"]
+    if w.get("built"): K[f"w.{s}.built"] = w["built"]
 
 
 def t(key, tag="span", cls="", attrs=""):
@@ -345,7 +391,7 @@ def header(current):
         f'<li><a href="{h}"{" aria-current=page" if h == current else ""}><span data-i18n="{k}">{K[k][0]}</span></a></li>'
         for h, k in ALL)
     return f"""{SPRITE}
-<div class="am-loader" aria-hidden="true"><span class="am-loader-disc"><svg viewBox="0 0 120 120"><ellipse class="am-loader-ring" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)"/><ellipse class="am-loader-run" cx="60" cy="60" rx="40" ry="15" transform="rotate(-18 60 60)" pathLength="100"/></svg></span></div>
+<div class="am-loader" aria-hidden="true"><div class="am-loader-in"><div class="am-loader-hop"><span class="am-loader-bunny"><svg viewBox="0 0 64 48" fill="#fff"><ellipse class="ear" cx="42.500" cy="9" rx="3" ry="9.500" transform="rotate(-14 42.500 9)"/><ellipse class="ear" cx="48.500" cy="10" rx="2.800" ry="9" transform="rotate(12 48.500 10)"/><circle cx="9" cy="27" r="4.300"/><ellipse cx="26" cy="30" rx="16.500" ry="11.500"/><circle cx="45.500" cy="22" r="8.700"/><ellipse cx="20" cy="41.500" rx="9.500" ry="3.500"/><ellipse cx="40" cy="42" rx="5.500" ry="2.700"/><circle cx="48.800" cy="20.500" r="1.200" fill="#07070D"/></svg></span></div><div class="am-loader-line"><i></i></div></div></div>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">
@@ -659,12 +705,11 @@ def build_work():
     <dl class="case-meta">
       <div><dt data-i18n="cs.type">Type</dt><dd data-i18n="w.{s}.type">{w["type"][0]}</dd></div>
       <div><dt data-i18n="cs.year">Year</dt><dd>{w["year"]}</dd></div>
-      <div><dt data-i18n="cs.scope">Scope</dt><dd data-i18n="w.{s}.scope">{w["scope"][0]}</dd></div>
-      <div><dt data-i18n="cs.stack">Built with</dt><dd>{w["stack"]}</dd></div>
+      {f'<div><dt data-i18n="cs.scope">Scope</dt><dd data-i18n="w.{s}.scope">{w["scope"][0]}</dd></div>' if w.get("scope") else ''}
+      {f'<div><dt data-i18n="cs.stack">Built with</dt><dd>{w["stack"]}</dd></div>' if w.get("stack") else ''}
     </dl>
     <div class="case-body">
-      <h2 data-i18n="cs.built">{K["cs.built"][0]}</h2>
-      {li_list(f"w.{s}.built")}
+      {f'<h2 data-i18n="cs.built">{K["cs.built"][0]}</h2>' + li_list(f"w.{s}.built") if w.get("built") else ''}
       <a class="btn btn-ghost" href="{w['url']}" target="_blank" rel="noopener"><span data-i18n="cs.live">{K["cs.live"][0]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
